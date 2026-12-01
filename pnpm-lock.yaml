@@ -191,6 +191,9 @@ catalogs:
     oxlint:
       specifier: 1.96.0
       version: 1.96.0
+    postcss:
+      specifier: 8.5.34
+      version: 8.5.34
     stylelint:
       specifier: 18.1.0
       version: 18.1.0
@@ -274,6 +277,24 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))
+
+  packages/ui:
+    devDependencies:
+      '@tuxtorials/tsconfig':
+        specifier: workspace:*
+        version: link:../config/typescript
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      postcss:
+        specifier: 'catalog:'
+        version: 8.5.34
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
