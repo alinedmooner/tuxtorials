@@ -1384,3 +1384,20 @@ dialog.al-dialog::backdrop {
   opacity: 1;
   transform: none;
 }
+
+/*
+ * tuxtorials addition: a tag that is both a toggle and removable cannot nest
+ * buttons, so the toggle is an inner button that inherits the pill's look.
+ */
+.al-tag__toggle {
+  display: inline-flex;
+  gap: inherit;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
