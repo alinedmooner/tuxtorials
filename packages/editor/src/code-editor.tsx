@@ -41,7 +41,7 @@ export interface CodeEditorProps {
   /** Imperative handle. */
   ref?: Ref<CodeEditorHandle>;
   /** Extra class names of the wrapper. */
-  className?: string;
+  className?: string | undefined;
 }
 
 /**
@@ -82,6 +82,9 @@ export function CodeEditor({
           keymap.of([indentWithTab]),
           languageFor(runtime),
           editorTheme,
+          // Wrapping keeps the editor from becoming a horizontally scrollable
+          // region (unreachable by keyboard) and reads better on phones.
+          EditorView.lineWrapping,
           EditorState.readOnly.of(readOnly),
           EditorView.editable.of(!readOnly),
           EditorView.contentAttributes.of({

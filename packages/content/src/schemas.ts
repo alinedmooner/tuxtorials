@@ -59,6 +59,9 @@ export const exerciseSchema = z.object({
   tests: z.array(exerciseTestSchema).default([]),
 });
 
+/** Exercise as written in frontmatter (defaults not yet applied). */
+export type ExerciseInput = z.input<typeof exerciseSchema>;
+
 /** Lesson frontmatter. */
 export const lessonFrontmatterSchema = z
   .object({

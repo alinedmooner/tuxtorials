@@ -23,6 +23,7 @@ export {
   exerciseTestSchema,
   lessonFrontmatterSchema,
   metaSchema,
+  type ExerciseInput,
   type LessonFrontmatter,
   type LessonType,
   type Level,

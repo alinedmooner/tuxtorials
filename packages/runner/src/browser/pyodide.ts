@@ -32,8 +32,11 @@ import {
  */
 export function pyodideWorkerSource(indexURL: string): string {
   const base = JSON.stringify(indexURL);
-  return `const pyodideModule = await import(${JSON.stringify(`${indexURL}pyodide.mjs`)});
-const ready = pyodideModule.loadPyodide({ indexURL: ${base} });
+  // The handler is registered synchronously: a message posted while Pyodide
+  // is still downloading must not be lost, so the handler awaits `ready`.
+  return `const ready = import(${JSON.stringify(`${indexURL}pyodide.mjs`)}).then((pyodide) =>
+  pyodide.loadPyodide({ indexURL: ${base} }),
+);
 self.onmessage = async (event) => {
   const { id, code, stdin } = event.data;
   const send = (type, text) => self.postMessage({ id, type, text });
