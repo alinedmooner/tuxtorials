@@ -37,3 +37,11 @@
     font: var(--type-h2);
   }
 }
+
+/* The whole card is the link; it keeps the card's own colours. */
+.cardLink {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}

@@ -22,7 +22,8 @@
     "fumadocs-mdx": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "server-only": "catalog:"
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",

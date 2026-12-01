@@ -1,0 +1,58 @@
+/* Course outline: numbered modules, lessons as a quiet list with a dot on the current one. */
+.outline {
+  font: var(--type-small);
+}
+
+.modules,
+.lessons {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.modules {
+  gap: var(--space-6);
+}
+
+.module {
+  margin-bottom: var(--space-2);
+  font-weight: var(--weight-medium);
+  color: var(--text-body);
+}
+
+.lesson {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--target-min);
+  padding: var(--space-1) var(--space-2);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+  transition: var(--transition-color);
+}
+
+.lesson:hover {
+  color: var(--text-body);
+  background: var(--surface-tone);
+}
+
+/* The current lesson carries the brand dot, like the active nav link. */
+.lesson[aria-current="page"] {
+  color: var(--text-body);
+  background: var(--surface-tone);
+}
+
+.lesson[aria-current="page"] > span::before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: var(--space-2);
+  vertical-align: middle;
+  content: "";
+  background: currentColor;
+  border-radius: var(--radius-full);
+}

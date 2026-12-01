@@ -17,10 +17,27 @@ export const lessonsEs = defineDocs({
   meta: { schema: metaSchema },
 });
 
+/**
+ * Shiki transformer that records the block's language on `<pre>`, so the
+ * code block can label it.
+ */
+const languageAttribute = {
+  name: 'tuxtorials:language-attribute',
+  /**
+   * Adds `data-language` to the `<pre>` element.
+   *
+   * @param node - The `<pre>` HAST node.
+   */
+  pre(this: { options: { lang: string } }, node: { properties: Record<string, unknown> }) {
+    node.properties['data-language'] = this.options.lang;
+  },
+};
+
 export default defineConfig({
   mdxOptions: {
     rehypeCodeOptions: {
       themes: { light: 'github-light', dark: 'github-dark' },
+      transformers: [languageAttribute],
     },
   },
 });

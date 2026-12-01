@@ -1,0 +1,112 @@
+/**
+ * Lesson page: the MDX content with the course outline, the table of
+ * contents and links to the neighbouring lessons. Prerendered for every
+ * lesson; learner-specific state is added on the client.
+ *
+ * @packageDocumentation
+ */
+import { lessonNeighbours } from '@tuxtorials/content';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+
+import { Breadcrumbs } from '@/components/course/breadcrumbs';
+import { CourseOutline } from '@/components/course/course-outline';
+import { LessonPager } from '@/components/course/lesson-pager';
+import { Toc } from '@/components/course/toc';
+import { getCatalog, getLessonDocument } from '@/lib/content/catalog';
+import { courseHref, formatLessonMeta, trackHref } from '@/lib/content/format';
+import { lessonComponents } from '@/lib/content/mdx-components';
+
+import styles from './lesson.module.css';
+
+export const ensureStatic = 'navigation';
+
+/** Route parameters. */
+type Params = Promise<{ track: string; course: string; module: string; lesson: string }>;
+
+/**
+ * Prerenders every lesson.
+ *
+ * @returns One parameter set per lesson.
+ */
+export function generateStaticParams() {
+  return [...getCatalog().lessons.values()].map((lesson) => {
+    const [track = '', course = '', module = '', slug = ''] = lesson.key.split('/');
+    return { track, course, module, lesson: slug };
+  });
+}
+
+/**
+ * Builds the lesson key from the route parameters.
+ *
+ * @param params - Route parameters.
+ * @returns The lesson key.
+ */
+async function keyOf(params: Params): Promise<string> {
+  const { track, course, module, lesson } = await params;
+  return [track, course, module, lesson].join('/');
+}
+
+/**
+ * Lesson metadata.
+ *
+ * @param props - Route props.
+ * @param props.params - Route parameters.
+ * @returns Title and description.
+ */
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const lesson = getCatalog().lessons.get(await keyOf(params));
+  return lesson ? { title: lesson.title, description: lesson.description } : {};
+}
+
+/**
+ * Lesson page.
+ *
+ * @param props - Route props.
+ * @param props.params - Route parameters.
+ * @returns The page content.
+ */
+export default async function LessonPage({ params }: { params: Params }) {
+  const catalog = getCatalog();
+  const lesson = catalog.lessons.get(await keyOf(params));
+  const course = lesson ? catalog.courses.get(lesson.courseKey) : undefined;
+  const track = course ? catalog.tracks.find((item) => item.slug === course.trackSlug) : undefined;
+  const document = lesson ? getLessonDocument(lesson) : undefined;
+  if (!lesson || !course || !track || !document) notFound();
+
+  const { previous, next } = lessonNeighbours(catalog, lesson.key);
+  const Body = document.body;
+
+  return (
+    <div className={`al-container ${styles.layout}`}>
+      <aside className={styles.outline}>
+        <details className={styles.outlineToggle} open>
+          <summary className="al-eyebrow">Temario</summary>
+          <CourseOutline course={course} currentKey={lesson.key} />
+        </details>
+      </aside>
+      <article className={styles.article}>
+        <header className={styles.header}>
+          <Breadcrumbs
+            items={[
+              { label: 'Cursos', href: '/cursos' },
+              { label: track.title, href: trackHref(track.slug) },
+              { label: course.title, href: courseHref(course.key) },
+              { label: lesson.title },
+            ]}
+          />
+          <h1>{lesson.title}</h1>
+          <p className={styles.lead}>{lesson.description}</p>
+          <p className={styles.meta}>{formatLessonMeta(lesson)}</p>
+        </header>
+        <div className="lesson-prose">
+          <Body components={lessonComponents} />
+        </div>
+        <LessonPager previous={previous} next={next} />
+      </article>
+      <aside className={styles.toc}>
+        <Toc items={document.toc} />
+      </aside>
+    </div>
+  );
+}

@@ -3,12 +3,18 @@
  *
  * @packageDocumentation
  */
+import { createMDX } from 'fumadocs-mdx/next';
 import type { NextConfig } from 'next';
 
 import { buildSecurityHeaders } from './lib/security-headers';
 
 /** Internal workspace packages that ship TypeScript source. */
-const INTERNAL_PACKAGES = ['@tuxtorials/ui', '@tuxtorials/env'];
+const INTERNAL_PACKAGES = [
+  '@tuxtorials/ui',
+  '@tuxtorials/env',
+  '@tuxtorials/content',
+  '@tuxtorials/result',
+];
 
 const nextConfig: NextConfig = {
   // Static shells with dynamic holes; lessons prerender, user data streams in.
@@ -33,4 +39,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/** Compiles the course MDX collections declared in `source.config.ts`. */
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);

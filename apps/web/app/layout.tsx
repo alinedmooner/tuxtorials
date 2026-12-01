@@ -6,6 +6,7 @@
  */
 import '@tuxtorials/ui/styles.css';
 import './app.css';
+import './lesson-prose.css';
 
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';

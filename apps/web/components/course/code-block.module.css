@@ -1,0 +1,32 @@
+/* Code block: hairline frame, toolbar with language and copy button, scrollable code. */
+.block {
+  margin: var(--space-6) 0;
+  overflow: hidden;
+  background: var(--surface-card);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+}
+
+.bar {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  font: var(--type-eyebrow);
+  color: var(--text-secondary);
+  border-bottom: var(--hairline);
+}
+
+.status {
+  margin-left: auto;
+}
+
+.pre {
+  padding: var(--space-4);
+  margin: 0;
+  overflow-x: auto;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  background: transparent !important;
+}
