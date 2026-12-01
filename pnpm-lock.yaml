@@ -583,6 +583,9 @@ importers:
       '@tuxtorials/result':
         specifier: workspace:*
         version: link:../result
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@tuxtorials/tsconfig':
         specifier: workspace:*

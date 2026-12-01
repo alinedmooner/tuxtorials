@@ -5,7 +5,8 @@
   "description": "Code execution contract shared by every runtime, the adapter registry, decorators and exercise grading.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -13,7 +14,8 @@
   },
   "dependencies": {
     "@tuxtorials/content": "workspace:*",
-    "@tuxtorials/result": "workspace:*"
+    "@tuxtorials/result": "workspace:*",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@tuxtorials/tsconfig": "workspace:*",
