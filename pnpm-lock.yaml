@@ -364,12 +364,18 @@ importers:
       '@tuxtorials/content':
         specifier: workspace:*
         version: link:../../packages/content
+      '@tuxtorials/editor':
+        specifier: workspace:*
+        version: link:../../packages/editor
       '@tuxtorials/env':
         specifier: workspace:*
         version: link:../../packages/env
       '@tuxtorials/result':
         specifier: workspace:*
         version: link:../../packages/result
+      '@tuxtorials/runner':
+        specifier: workspace:*
+        version: link:../../packages/runner
       '@tuxtorials/ui':
         specifier: workspace:*
         version: link:../../packages/ui

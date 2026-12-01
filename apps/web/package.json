@@ -15,8 +15,10 @@
   },
   "dependencies": {
     "@tuxtorials/content": "workspace:*",
+    "@tuxtorials/editor": "workspace:*",
     "@tuxtorials/env": "workspace:*",
     "@tuxtorials/result": "workspace:*",
+    "@tuxtorials/runner": "workspace:*",
     "@tuxtorials/ui": "workspace:*",
     "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",
