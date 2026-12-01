@@ -19,9 +19,29 @@ jobs:
     name: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      # Database for the end-to-end suite. Package integration tests start
+      # their own disposable Postgres with Testcontainers.
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: tuxtorials
+          POSTGRES_PASSWORD: tuxtorials
+          POSTGRES_DB: tuxtorials
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tuxtorials -d tuxtorials"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
     env:
       TURBO_TELEMETRY_DISABLED: 1
       NEXT_TELEMETRY_DISABLED: 1
+      DATABASE_URL: postgres://tuxtorials:tuxtorials@localhost:5432/tuxtorials
+      # Test-only secret; real secrets never live in the repository.
+      BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      BETTER_AUTH_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -41,6 +61,10 @@ jobs:
         run: pnpm test
       - name: Build
         run: pnpm build
+      - name: Prepare database
+        run: |
+          pnpm db:migrate
+          pnpm content:sync
       - name: Install Playwright browsers
         run: pnpm --filter @tuxtorials/web exec playwright install --with-deps chromium
       - name: End-to-end

@@ -5,9 +5,9 @@
   "description": "tuxtorials learner-facing app: catalog, courses, lessons and dashboard.",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/copy-pyodide.mjs && next dev",
-    "build": "node scripts/copy-pyodide.mjs && next build",
-    "start": "next start",
+    "dev": "node scripts/copy-pyodide.mjs && node scripts/next.mjs dev",
+    "build": "node scripts/copy-pyodide.mjs && node scripts/next.mjs build",
+    "start": "node scripts/next.mjs start",
     "typecheck": "fumadocs-mdx && next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -15,7 +15,6 @@
     "content:sync": "node --env-file-if-exists=../../.env scripts/sync-content.ts"
   },
   "dependencies": {
-    "@next/env": "catalog:",
     "@tuxtorials/auth": "workspace:*",
     "@tuxtorials/content": "workspace:*",
     "@tuxtorials/db": "workspace:*",

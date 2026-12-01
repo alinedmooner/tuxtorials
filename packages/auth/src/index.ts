@@ -12,3 +12,6 @@ export {
   type Session,
 } from './auth.ts';
 export * from './policies.ts';
+
+// Re-exported so the app does not depend on better-auth directly.
+export { toNextJsHandler } from 'better-auth/next-js';
