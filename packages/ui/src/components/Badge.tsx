@@ -6,7 +6,7 @@
  */
 import type { HTMLAttributes } from 'react';
 
-import { cx } from '../lib/cx';
+import { cx } from '../lib/cx.ts';
 
 /** Hue of a badge. */
 export type BadgeTone = 'neutral' | 'success' | 'warning' | 'danger' | 'inverse';

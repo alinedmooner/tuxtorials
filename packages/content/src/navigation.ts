@@ -3,7 +3,7 @@
  *
  * @packageDocumentation
  */
-import type { Catalog, Lesson } from './catalog';
+import type { Catalog, Lesson } from './catalog.ts';
 
 /** The lessons around the current one. */
 export interface LessonNeighbours {

@@ -6,7 +6,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Input } from './Input';
+import { Input } from './Input.tsx';
 
 describe('Input', () => {
   it('links the visible label to the field', () => {

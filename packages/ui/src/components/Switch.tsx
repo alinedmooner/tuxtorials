@@ -6,7 +6,7 @@
  */
 import type { InputHTMLAttributes, ReactNode } from 'react';
 
-import { cx } from '../lib/cx';
+import { cx } from '../lib/cx.ts';
 
 /** Props of {@link Switch}. */
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {

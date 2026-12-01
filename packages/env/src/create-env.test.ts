@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { createAppEnv } from './create-env';
+import { createAppEnv } from './create-env.ts';
 
 /** A complete and valid set of variables used as the baseline for each case. */
 const valid = {

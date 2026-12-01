@@ -7,8 +7,8 @@
  */
 import type { ElementType, HTMLAttributes, MouseEventHandler, ReactNode } from 'react';
 
-import { cx } from '../lib/cx';
-import { Icon } from './Icon';
+import { cx } from '../lib/cx.ts';
+import { Icon } from './Icon.tsx';
 
 /** Props of {@link Card}. */
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'onClick'> {

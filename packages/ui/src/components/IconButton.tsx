@@ -6,10 +6,10 @@
  */
 import type { ButtonHTMLAttributes } from 'react';
 
-import { cx } from '../lib/cx';
-import type { ButtonSize, ButtonVariant } from './Button';
-import { Icon, type IconName } from './Icon';
-import { Loader } from './Loader';
+import { cx } from '../lib/cx.ts';
+import type { ButtonSize, ButtonVariant } from './Button.tsx';
+import { Icon, type IconName } from './Icon.tsx';
+import { Loader } from './Loader.tsx';
 
 /** Props of {@link IconButton}. */
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {

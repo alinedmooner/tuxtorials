@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildCatalog } from './catalog';
-import { readContentEntries, splitFrontmatter } from './fs';
+import { buildCatalog } from './catalog.ts';
+import { readContentEntries, splitFrontmatter } from './fs.ts';
 
 /** Root of the repository's Spanish content. */
 const REPO_CONTENT = fileURLToPath(new URL('../../../content/es', import.meta.url));

@@ -44,7 +44,7 @@ import {
 } from 'lucide-react';
 import type { SVGAttributes } from 'react';
 
-import { cx } from '../lib/cx';
+import { cx } from '../lib/cx.ts';
 
 /** Registry of available icons, keyed by Lucide kebab-case name. */
 const ICONS = {

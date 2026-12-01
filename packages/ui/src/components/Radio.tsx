@@ -5,7 +5,7 @@
  */
 import type { InputHTMLAttributes, ReactNode } from 'react';
 
-import { cx } from '../lib/cx';
+import { cx } from '../lib/cx.ts';
 
 /** Props of {@link Radio}. */
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {

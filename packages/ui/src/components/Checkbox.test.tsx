@@ -7,9 +7,9 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
-import { Checkbox } from './Checkbox';
-import { Radio } from './Radio';
-import { Switch } from './Switch';
+import { Checkbox } from './Checkbox.tsx';
+import { Radio } from './Radio.tsx';
+import { Switch } from './Switch.tsx';
 
 describe('Checkbox', () => {
   it('toggles when its label is clicked', async () => {

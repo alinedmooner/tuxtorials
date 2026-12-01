@@ -6,9 +6,9 @@
  */
 import { useId, type ReactNode, type SelectHTMLAttributes } from 'react';
 
-import { cx } from '../lib/cx';
-import { FieldHelp, FieldLabel } from './Field';
-import { Icon } from './Icon';
+import { cx } from '../lib/cx.ts';
+import { FieldHelp, FieldLabel } from './Field.tsx';
+import { Icon } from './Icon.tsx';
 
 /** An option of {@link Select}. */
 export interface SelectOption {

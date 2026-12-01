@@ -12,8 +12,8 @@ export {
   type Lesson,
   type Module,
   type Track,
-} from './catalog';
-export { courseLessons, lessonNeighbours, type LessonNeighbours } from './navigation';
+} from './catalog.ts';
+export { courseLessons, lessonNeighbours, type LessonNeighbours } from './navigation.ts';
 export {
   LESSON_TYPES,
   LEVELS,
@@ -29,5 +29,5 @@ export {
   type Meta,
   type MetaKind,
   type Runtime,
-} from './schemas';
-export { parseSegment, type Segment } from './segments';
+} from './schemas.ts';
+export { parseSegment, type Segment } from './segments.ts';

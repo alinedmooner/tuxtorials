@@ -6,7 +6,7 @@
  */
 import type { CSSProperties, HTMLAttributes, SVGAttributes } from 'react';
 
-import { cx } from '../lib/cx';
+import { cx } from '../lib/cx.ts';
 
 /** Props of {@link LogoMark}. */
 export interface LogoMarkProps extends SVGAttributes<SVGSVGElement> {

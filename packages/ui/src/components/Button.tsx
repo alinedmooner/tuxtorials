@@ -5,9 +5,9 @@
  */
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-import { cx } from '../lib/cx';
-import { Icon, type IconName } from './Icon';
-import { Loader } from './Loader';
+import { cx } from '../lib/cx.ts';
+import { Icon, type IconName } from './Icon.tsx';
+import { Loader } from './Loader.tsx';
 
 /** Visual weight of a button. */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'link';

@@ -5,23 +5,28 @@
  *
  * @packageDocumentation
  */
-export { cx, type ClassValue } from './lib/cx';
-export { Badge, type BadgeProps, type BadgeTone } from './components/Badge';
-export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/Button';
-export { Card, type CardProps } from './components/Card';
-export { Icon, iconNames, type IconName, type IconProps } from './components/Icon';
-export { IconButton, type IconButtonProps } from './components/IconButton';
-export { Loader, type LoaderProps } from './components/Loader';
-export { Logo, LogoMark, type LogoMarkProps, type LogoProps } from './components/Logo';
-export { SectionHeader, type SectionHeaderProps } from './components/SectionHeader';
-export { Tag, type TagProps } from './components/Tag';
-export { Checkbox, type CheckboxProps } from './components/Checkbox';
-export { Dialog, type DialogProps } from './components/Dialog';
-export { Input, type InputProps } from './components/Input';
-export { Radio, type RadioProps } from './components/Radio';
-export { Select, type SelectOption, type SelectProps } from './components/Select';
-export { Switch, type SwitchProps } from './components/Switch';
-export { Tabs, type TabItem, type TabsProps } from './components/Tabs';
+export { cx, type ClassValue } from './lib/cx.ts';
+export { Badge, type BadgeProps, type BadgeTone } from './components/Badge.tsx';
+export {
+  Button,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonVariant,
+} from './components/Button.tsx';
+export { Card, type CardProps } from './components/Card.tsx';
+export { Icon, iconNames, type IconName, type IconProps } from './components/Icon.tsx';
+export { IconButton, type IconButtonProps } from './components/IconButton.tsx';
+export { Loader, type LoaderProps } from './components/Loader.tsx';
+export { Logo, LogoMark, type LogoMarkProps, type LogoProps } from './components/Logo.tsx';
+export { SectionHeader, type SectionHeaderProps } from './components/SectionHeader.tsx';
+export { Tag, type TagProps } from './components/Tag.tsx';
+export { Checkbox, type CheckboxProps } from './components/Checkbox.tsx';
+export { Dialog, type DialogProps } from './components/Dialog.tsx';
+export { Input, type InputProps } from './components/Input.tsx';
+export { Radio, type RadioProps } from './components/Radio.tsx';
+export { Select, type SelectOption, type SelectProps } from './components/Select.tsx';
+export { Switch, type SwitchProps } from './components/Switch.tsx';
+export { Tabs, type TabItem, type TabsProps } from './components/Tabs.tsx';
 export {
   Toast,
   ToastRegion,
@@ -29,5 +34,5 @@ export {
   type ToastProps,
   type ToastRegionProps,
   type ToastTone,
-} from './components/Toast';
-export { Tooltip, type TooltipProps } from './components/Tooltip';
+} from './components/Toast.tsx';
+export { Tooltip, type TooltipProps } from './components/Tooltip.tsx';

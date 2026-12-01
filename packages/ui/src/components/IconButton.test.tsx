@@ -6,7 +6,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { IconButton } from './IconButton';
+import { IconButton } from './IconButton.tsx';
 
 describe('IconButton', () => {
   it('uses the label as accessible name and tooltip', () => {

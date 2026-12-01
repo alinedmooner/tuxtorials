@@ -1,45 +1,18 @@
 /**
- * Home page: says what tuxtorials is and leads to the catalogue.
+ * Home page.
  *
  * @packageDocumentation
  */
-import { Card, SectionHeader } from '@tuxtorials/ui';
-import Link from 'next/link';
+import { HomeView } from '@/components/home/home-view';
+import { getCatalog } from '@/lib/content/catalog';
 
-import { TRACKS } from '@/lib/tracks';
-
-import styles from './page.module.css';
+export const ensureStatic = 'navigation';
 
 /**
- * Home page.
+ * Home page: the hero and the tracks of the catalogue.
  *
  * @returns The page content.
  */
 export default function HomePage() {
-  return (
-    <>
-      <section className={`al-container ${styles.hero}`}>
-        <p className="al-eyebrow">tuxtorials · cursos interactivos</p>
-        <h1 className={styles.title}>Aprende programando.</h1>
-        <p className={styles.lead}>
-          Cada lección trae un editor y un ejercicio que se ejecuta al momento. Seis temarios, de
-          los fundamentos a la práctica.
-        </p>
-        <Link href="/cursos" className="al-btn al-btn--primary al-btn--lg">
-          <span className="al-btn__label">Ver cursos</span>
-        </Link>
-      </section>
-      <div className="al-container">
-        <SectionHeader index="01" label="Temarios" title="Elige por dónde empezar">
-          <ul className={styles.grid}>
-            {TRACKS.map((track) => (
-              <li key={track.slug}>
-                <Card eyebrow="Fundamentos" title={track.title} description={track.description} />
-              </li>
-            ))}
-          </ul>
-        </SectionHeader>
-      </div>
-    </>
-  );
+  return <HomeView tracks={getCatalog().tracks} />;
 }
