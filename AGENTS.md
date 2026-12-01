@@ -36,7 +36,7 @@ packages/runner   Code execution contract and adapters
 packages/editor   CodeMirror 6 facade
 packages/env      Typed environment variables
 packages/*        email, analytics, payments, i18n
-packages/config   Shared tsconfig, oxlint and stylelint configs
+packages/config   Shared tsconfig presets (lint and format configs live at the root)
 docker/           Local Postgres and sandbox images
 ```
 

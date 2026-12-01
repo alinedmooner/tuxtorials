@@ -3,7 +3,32 @@
   "private": true,
   "description": "Interactive programming courses: Java, TypeScript, Python, Go, Rust and Linux.",
   "type": "module",
-  "packageManager": "pnpm@12.9.1",
+  "scripts": {
+    "prepare": "lefthook install",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "oxlint --deny-warnings && stylelint \"**/*.css\" --allow-empty-input",
+    "lint:fix": "oxlint --fix && stylelint \"**/*.css\" --allow-empty-input --fix",
+    "format": "oxfmt && stylelint \"**/*.css\" --allow-empty-input --fix",
+    "format:check": "oxfmt --check",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@stylistic/stylelint-plugin": "catalog:",
+    "eslint-plugin-jsdoc": "catalog:",
+    "lefthook": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "stylelint": "catalog:",
+    "stylelint-config-standard": "catalog:",
+    "stylelint-order": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  },
   "devEngines": {
     "runtime": {
       "name": "node",
@@ -11,16 +36,5 @@
       "onFail": "download"
     }
   },
-  "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
-    "test:e2e": "turbo run test:e2e"
-  },
-  "devDependencies": {
-    "turbo": "catalog:",
-    "typescript": "catalog:"
-  }
+  "packageManager": "pnpm@12.9.1"
 }
