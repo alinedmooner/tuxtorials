@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { lessonFrontmatterSchema, metaSchema } from './schemas';
+import { lessonFrontmatterSchema, metaSchema } from './schemas.ts';
 
 /** Minimal valid reading lesson. */
 const reading = {

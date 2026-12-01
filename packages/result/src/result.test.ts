@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { err, isErr, isOk, map, ok, unwrap } from './index';
+import { err, isErr, isOk, map, ok, unwrap } from './index.ts';
 
 describe('Result', () => {
   it('wraps successes and failures in a discriminated union', () => {

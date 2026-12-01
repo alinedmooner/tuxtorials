@@ -6,7 +6,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Icon, iconNames } from './Icon';
+import { Icon, iconNames } from './Icon.tsx';
 
 describe('Icon', () => {
   it('renders a decorative Lucide svg with the brand stroke width', () => {

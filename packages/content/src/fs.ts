@@ -10,7 +10,7 @@ import { join, relative, sep } from 'node:path';
 
 import { parse as parseYaml } from 'yaml';
 
-import type { ContentEntry } from './catalog';
+import type { ContentEntry } from './catalog.ts';
 
 /** Frontmatter block at the very start of a file. */
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;

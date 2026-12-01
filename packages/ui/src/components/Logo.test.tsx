@@ -6,7 +6,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Logo, LogoMark } from './Logo';
+import { Logo, LogoMark } from './Logo.tsx';
 
 describe('LogoMark', () => {
   it('draws three dots on the rising diagonal inside a 4x4 frame', () => {

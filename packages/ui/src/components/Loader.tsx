@@ -6,7 +6,7 @@
  */
 import type { SVGAttributes } from 'react';
 
-import { cx } from '../lib/cx';
+import { cx } from '../lib/cx.ts';
 
 /** Animation delay of each dot, following the mark's diagonal. */
 const DOTS = [

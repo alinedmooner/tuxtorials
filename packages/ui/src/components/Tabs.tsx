@@ -8,8 +8,8 @@
  */
 import { useState, type CSSProperties, type KeyboardEvent } from 'react';
 
-import { cx } from '../lib/cx';
-import { Icon, type IconName } from './Icon';
+import { cx } from '../lib/cx.ts';
+import { Icon, type IconName } from './Icon.tsx';
 
 /** A tab of {@link Tabs}. */
 export interface TabItem {

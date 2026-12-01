@@ -7,8 +7,8 @@
  */
 import { useEffect, type HTMLAttributes, type ReactNode } from 'react';
 
-import { cx } from '../lib/cx';
-import { Icon, type IconName } from './Icon';
+import { cx } from '../lib/cx.ts';
+import { Icon, type IconName } from './Icon.tsx';
 
 /** Tone of a toast. */
 export type ToastTone = 'neutral' | 'success' | 'warning' | 'danger';

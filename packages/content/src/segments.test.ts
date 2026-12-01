@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { parseSegment } from './segments';
+import { parseSegment } from './segments.ts';
 
 describe('parseSegment', () => {
   it('splits a numeric order prefix from the slug', () => {

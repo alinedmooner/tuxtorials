@@ -6,7 +6,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Tooltip } from './Tooltip';
+import { Tooltip } from './Tooltip.tsx';
 
 describe('Tooltip', () => {
   beforeEach(() => {

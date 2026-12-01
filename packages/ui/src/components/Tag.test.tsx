@@ -7,7 +7,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Tag } from './Tag';
+import { Tag } from './Tag.tsx';
 
 describe('Tag', () => {
   it('is static text without handlers', () => {

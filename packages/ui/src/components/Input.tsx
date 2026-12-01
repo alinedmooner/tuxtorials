@@ -11,9 +11,9 @@ import {
   type TextareaHTMLAttributes,
 } from 'react';
 
-import { cx } from '../lib/cx';
-import { FieldHelp, FieldLabel } from './Field';
-import { Icon, type IconName } from './Icon';
+import { cx } from '../lib/cx.ts';
+import { FieldHelp, FieldLabel } from './Field.tsx';
+import { Icon, type IconName } from './Icon.tsx';
 
 /** Props shared by the single-line and multiline renderings. */
 interface InputOwnProps {

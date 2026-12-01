@@ -5,8 +5,8 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { buildCatalog, type Catalog, type ContentEntry } from './catalog';
-import { courseLessons, lessonNeighbours } from './navigation';
+import { buildCatalog, type Catalog, type ContentEntry } from './catalog.ts';
+import { courseLessons, lessonNeighbours } from './navigation.ts';
 
 /**
  * Builds a catalogue with two modules of two lessons each.

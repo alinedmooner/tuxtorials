@@ -8,8 +8,8 @@
 import { useEffect, useEffectEvent, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-import { cx } from '../lib/cx';
-import { IconButton } from './IconButton';
+import { cx } from '../lib/cx.ts';
+import { IconButton } from './IconButton.tsx';
 
 /** Elements that can receive keyboard focus. */
 const FOCUSABLE =

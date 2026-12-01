@@ -6,8 +6,8 @@
  */
 import type { HTMLAttributes, MouseEvent, ReactNode } from 'react';
 
-import { cx } from '../lib/cx';
-import { Icon, type IconName } from './Icon';
+import { cx } from '../lib/cx.ts';
+import { Icon, type IconName } from './Icon.tsx';
 
 /** Props of {@link Tag}. */
 export interface TagProps extends Omit<HTMLAttributes<HTMLElement>, 'onClick'> {

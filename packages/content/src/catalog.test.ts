@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { buildCatalog, type CatalogIssue, type ContentEntry } from './catalog';
+import { buildCatalog, type CatalogIssue, type ContentEntry } from './catalog.ts';
 
 /**
  * Returns the issues of a failed build, failing the test if it succeeded.

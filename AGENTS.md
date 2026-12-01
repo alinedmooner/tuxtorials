@@ -107,6 +107,7 @@ Pick the pattern that fits the problem; do not add indirection without a reason.
 ### Code style
 
 - oxlint and oxfmt for TypeScript, JavaScript and JSON; stylelint for CSS. Do not disable a rule inline without a comment explaining why.
+- Relative imports carry the file extension (`./catalog.ts`). Internal packages then run unchanged under Node's type stripping (scripts, fumadocs config), and `erasableSyntaxOnly` keeps out the TypeScript features Node cannot strip (enums, parameter properties, namespaces).
 - Prefer named exports. No default exports except where a framework requires them (Next.js pages, layouts, configs).
 - Validate every input that crosses a trust boundary with Zod (Server Actions, Route Handlers, frontmatter, environment).
 - Secrets only through `packages/env`. Never read `process.env` directly elsewhere.

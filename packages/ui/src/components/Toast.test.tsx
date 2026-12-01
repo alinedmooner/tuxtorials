@@ -7,7 +7,7 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { Toast, ToastRegion } from './Toast';
+import { Toast, ToastRegion } from './Toast.tsx';
 
 describe('Toast', () => {
   afterEach(() => {

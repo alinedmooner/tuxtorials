@@ -6,7 +6,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Badge } from './Badge';
+import { Badge } from './Badge.tsx';
 
 describe('Badge', () => {
   it('renders a soft neutral label by default', () => {

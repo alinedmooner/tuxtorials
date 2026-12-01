@@ -8,7 +8,7 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Dialog } from './Dialog';
+import { Dialog } from './Dialog.tsx';
 
 /**
  * Harness with an opener button, to check focus return.

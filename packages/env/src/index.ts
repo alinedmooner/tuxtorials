@@ -5,9 +5,9 @@
  *
  * @packageDocumentation
  */
-import { createAppEnv } from './create-env';
+import { createAppEnv } from './create-env.ts';
 
-export type { AppEnv, GitHubOAuthCredentials } from './create-env';
+export type { AppEnv, GitHubOAuthCredentials } from './create-env.ts';
 
 /** Validated environment variables. Import this instead of using `process.env`. */
 export const env = createAppEnv(process.env, {

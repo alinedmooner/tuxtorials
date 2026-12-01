@@ -18,8 +18,8 @@ import {
   type LessonFrontmatter,
   type Meta,
   type MetaKind,
-} from './schemas';
-import { parseSegment, type Segment } from './segments';
+} from './schemas.ts';
+import { parseSegment, type Segment } from './segments.ts';
 
 /** A content file as the catalogue sees it. */
 export interface ContentEntry {

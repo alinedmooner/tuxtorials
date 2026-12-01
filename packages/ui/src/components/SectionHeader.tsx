@@ -6,7 +6,7 @@
  */
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import { cx } from '../lib/cx';
+import { cx } from '../lib/cx.ts';
 
 /** Props of {@link SectionHeader}. */
 export interface SectionHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {

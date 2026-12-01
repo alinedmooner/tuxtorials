@@ -8,6 +8,8 @@ packages:
 
 catalog:
   # runtime
+  fumadocs-mdx: 15.6.4
+  fumadocs-core: 16.19.8
   yaml: 2.9.1
   next: 16.4.6
   babel-plugin-react-compiler: 1.0.0
@@ -17,6 +19,7 @@ catalog:
   zod: 4.6.7
   '@t3-oss/env-core': 0.13.11
   # testing
+  "@types/mdx": 2.0.14
   '@playwright/test': 1.65.2
   '@axe-core/playwright': 4.14.1
   '@types/react': 19.3.3
@@ -46,6 +49,7 @@ catalog:
 
 # Packages allowed to run install scripts. Everything else is blocked.
 allowBuilds:
+  esbuild: true
   lefthook: true
 
 minimumReleaseAgeExclude:
