@@ -82,6 +82,9 @@ export function CodeEditor({
           keymap.of([indentWithTab]),
           languageFor(runtime),
           editorTheme,
+          // Wrapping keeps the editor from becoming a horizontally scrollable
+          // region (unreachable by keyboard) and reads better on phones.
+          EditorView.lineWrapping,
           EditorState.readOnly.of(readOnly),
           EditorView.editable.of(!readOnly),
           EditorView.contentAttributes.of({
