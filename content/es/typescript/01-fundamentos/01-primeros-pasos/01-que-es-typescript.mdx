@@ -1,0 +1,33 @@
+---
+title: Qué es TypeScript
+description: Un JavaScript con tipos que el compilador revisa antes de ejecutar.
+duration: 6
+type: lectura
+languageVersion: TypeScript 7.0
+updatedAt: 2026-12-01
+---
+
+TypeScript es JavaScript con una capa de **tipos**. Escribes el mismo código de siempre y, además, le dices al compilador qué forma tienen tus datos. El compilador revisa el programa antes de ejecutarlo y te avisa de los errores que, en JavaScript, solo verías en producción.
+
+## Un ejemplo
+
+```ts
+function saludar(nombre: string) {
+  return `Hola, ${nombre}`;
+}
+
+saludar('Ada'); // bien
+saludar(42); // error: number no es asignable a string
+```
+
+El segundo llamado no llega a ejecutarse: el compilador lo marca mientras escribes.
+
+## Qué ganas
+
+- **Errores antes**: los fallos de tipo aparecen en el editor, no en el navegador del usuario.
+- **Autocompletado útil**: el editor sabe qué propiedades tiene cada objeto.
+- **Refactorizar sin miedo**: si renombras un campo, el compilador te enseña cada uso.
+
+## Qué no cambia
+
+Los tipos desaparecen al compilar. Lo que se ejecuta es JavaScript normal, en el navegador o en Node.js. En las lecciones de este curso el compilador corre dentro de tu navegador, así que puedes probar cada ejemplo sin instalar nada.

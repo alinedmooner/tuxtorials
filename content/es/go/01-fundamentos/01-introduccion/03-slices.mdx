@@ -1,0 +1,66 @@
+---
+title: Slices
+description: Listas dinámicas con append y range.
+duration: 10
+type: ejercicio
+runtime: sandbox-go
+languageVersion: Go 1.27
+updatedAt: 2026-12-01
+exercise:
+  filename: main.go
+  starter: |
+    package main
+
+    import "fmt"
+
+    // pares devuelve solo los números pares de la entrada.
+    func pares(numeros []int) []int {
+    	return nil
+    }
+
+    func main() {
+    	fmt.Println(pares([]int{1, 2, 3, 4, 5, 6}))
+    }
+  solution: |
+    package main
+
+    import "fmt"
+
+    func pares(numeros []int) []int {
+    	var resultado []int
+    	for _, n := range numeros {
+    		if n%2 == 0 {
+    			resultado = append(resultado, n)
+    		}
+    	}
+    	return resultado
+    }
+
+    func main() {
+    	fmt.Println(pares([]int{1, 2, 3, 4, 5, 6}))
+    }
+  tests:
+    - name: Filtra los pares
+      stdout: |
+        [2 4 6]
+---
+
+Un **slice** es una vista dinámica sobre un array:
+
+```go
+notas := []int{7, 9}
+notas = append(notas, 10) // [7 9 10]
+len(notas)                // 3
+```
+
+`range` recorre un slice y devuelve el índice y el valor. Si no necesitas el índice, usa `_`:
+
+```go
+for _, nota := range notas {
+	fmt.Println(nota)
+}
+```
+
+## Ejercicio
+
+Completa `pares` para que devuelva solo los números pares.

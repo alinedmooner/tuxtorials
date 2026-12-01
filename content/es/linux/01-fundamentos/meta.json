@@ -1,0 +1,7 @@
+{
+  "kind": "course",
+  "title": "Fundamentos de Linux",
+  "description": "Moverte por la terminal y trabajar con archivos.",
+  "level": "basico",
+  "languageVersion": "Debian 13 · Bash 5.2"
+}

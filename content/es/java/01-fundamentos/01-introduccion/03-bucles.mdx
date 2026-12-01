@@ -1,0 +1,62 @@
+---
+title: Bucles
+description: for, while y el for mejorado para recorrer colecciones.
+duration: 10
+type: ejercicio
+runtime: sandbox-java
+languageVersion: Java 25
+updatedAt: 2026-12-01
+exercise:
+  filename: Main.java
+  starter: |
+    void main() {
+        // Muestra los números del 1 al 5 y, al final, su suma.
+    }
+  solution: |
+    void main() {
+        int suma = 0;
+        for (int i = 1; i <= 5; i++) {
+            IO.println(i);
+            suma += i;
+        }
+        IO.println("Suma: " + suma);
+    }
+  tests:
+    - name: Cuenta del 1 al 5 y suma
+      stdout: |
+        1
+        2
+        3
+        4
+        5
+        Suma: 15
+---
+
+El bucle `for` clásico tiene tres partes: inicio, condición y paso.
+
+```java
+for (int i = 0; i < 3; i++) {
+    IO.println(i);
+}
+```
+
+`while` repite mientras la condición sea verdadera:
+
+```java
+int intentos = 3;
+while (intentos > 0) {
+    intentos--;
+}
+```
+
+Para recorrer una colección, el **for mejorado**:
+
+```java
+for (String temario : List.of("Java", "Go")) {
+    IO.println(temario);
+}
+```
+
+## Ejercicio
+
+Muestra los números del 1 al 5, uno por línea, y después `Suma: 15`.

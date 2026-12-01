@@ -1,0 +1,60 @@
+---
+title: Préstamos
+description: Referencias para usar un valor sin quitarle el dueño.
+duration: 12
+type: ejercicio
+runtime: sandbox-rust
+languageVersion: Rust (edición 2024)
+updatedAt: 2026-12-01
+exercise:
+  filename: main.rs
+  starter: |
+    // Devuelve la palabra más larga sin tomar la propiedad de las palabras.
+    fn mas_larga(palabras: Vec<String>) -> usize {
+        0
+    }
+
+    fn main() {
+        let palabras = vec![String::from("go"), String::from("rust"), String::from("python")];
+        println!("{}", mas_larga(palabras));
+        println!("{}", palabras.len());
+    }
+  solution: |
+    fn mas_larga(palabras: &[String]) -> usize {
+        palabras.iter().map(|palabra| palabra.len()).max().unwrap_or(0)
+    }
+
+    fn main() {
+        let palabras = vec![String::from("go"), String::from("rust"), String::from("python")];
+        println!("{}", mas_larga(&palabras));
+        println!("{}", palabras.len());
+    }
+  tests:
+    - name: Mide la palabra más larga y conserva el vector
+      stdout: |
+        6
+        3
+---
+
+Una **referencia** (`&`) presta un valor sin moverlo:
+
+```rust
+fn longitud(texto: &String) -> usize {
+    texto.len()
+}
+
+let curso = String::from("Rust");
+let n = longitud(&curso);
+println!("{curso} tiene {n} letras"); // curso sigue siendo válido
+```
+
+Las reglas del préstamo:
+
+- Puedes tener **muchas** referencias de solo lectura (`&T`), o
+- **una** referencia mutable (`&mut T`), nunca las dos a la vez.
+
+El compilador comprueba estas reglas; si compila, no hay carreras de datos.
+
+## Ejercicio
+
+El starter no compila: `mas_larga` toma la propiedad del vector y `main` lo usa después. Cambia la firma para recibir un préstamo (`&[String]`), devuelve la longitud de la palabra más larga y pasa `&palabras`.

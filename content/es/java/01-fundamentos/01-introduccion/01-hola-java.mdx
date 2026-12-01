@@ -1,0 +1,47 @@
+---
+title: Hola, Java
+description: El programa mínimo de Java 25 y cómo se ejecuta.
+duration: 8
+type: ejercicio
+runtime: sandbox-java
+languageVersion: Java 25
+updatedAt: 2026-12-01
+exercise:
+  filename: Main.java
+  starter: |
+    void main() {
+        // Muestra: Hola, Java
+    }
+  solution: |
+    void main() {
+        IO.println("Hola, Java");
+    }
+  tests:
+    - name: Muestra el saludo
+      stdout: |
+        Hola, Java
+---
+
+Desde Java 25 un programa puede ser tan corto como esto:
+
+```java
+void main() {
+    IO.println("Hola");
+}
+```
+
+Es un **archivo fuente compacto**: Java crea la clase por ti. Cuando el programa crece, escribes la clase de forma explícita:
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hola");
+    }
+}
+```
+
+`java Main.java` compila y ejecuta el archivo en un solo paso. Tu código se ejecuta en un contenedor aislado, sin red.
+
+## Ejercicio
+
+Haz que el programa muestre `Hola, Java`.

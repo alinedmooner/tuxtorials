@@ -1,0 +1,48 @@
+---
+title: Funciones tipadas
+description: Parámetros, valores de retorno y tu primer ejercicio.
+duration: 10
+type: ejercicio
+runtime: browser-ts
+languageVersion: TypeScript 7.0
+updatedAt: 2026-12-01
+exercise:
+  filename: main.ts
+  starter: |
+    // Devuelve la media de las notas, redondeada a un decimal.
+    function media(notas: number[]): number {
+      return 0;
+    }
+
+    console.log(media([7, 8, 10]));
+    console.log(media([5, 6]));
+  solution: |
+    function media(notas: number[]): number {
+      const suma = notas.reduce((total, nota) => total + nota, 0);
+      return Math.round((suma / notas.length) * 10) / 10;
+    }
+
+    console.log(media([7, 8, 10]));
+    console.log(media([5, 6]));
+  tests:
+    - name: Calcula la media de tres notas y de dos
+      stdout: |
+        8.3
+        5.5
+---
+
+Una función tipada declara qué recibe y qué devuelve:
+
+```ts
+function sumar(a: number, b: number): number {
+  return a + b;
+}
+```
+
+Si olvidas devolver un valor o devuelves otro tipo, el compilador lo marca.
+
+## Ejercicio
+
+Completa `media` para que devuelva la media de las notas, redondeada a un decimal. Pulsa **Ejecutar** para ver la salida y **Comprobar** para pasar los tests.
+
+Pista: `reduce` suma los elementos de un array y `Math.round(x * 10) / 10` redondea a un decimal.

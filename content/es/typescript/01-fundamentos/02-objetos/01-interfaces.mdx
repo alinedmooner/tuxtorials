@@ -1,0 +1,60 @@
+---
+title: Interfaces
+description: Describe la forma de un objeto y úsala en tus funciones.
+duration: 10
+type: ejercicio
+runtime: browser-ts
+languageVersion: TypeScript 7.0
+updatedAt: 2026-12-01
+exercise:
+  filename: main.ts
+  starter: |
+    interface Leccion {
+      titulo: string;
+      minutos: number;
+    }
+
+    // Devuelve el total de minutos de un curso.
+    function duracionTotal(lecciones: Leccion[]): number {
+      return 0;
+    }
+
+    console.log(duracionTotal([
+      { titulo: 'Qué es TypeScript', minutos: 6 },
+      { titulo: 'Tipos básicos', minutos: 8 },
+    ]));
+  solution: |
+    interface Leccion {
+      titulo: string;
+      minutos: number;
+    }
+
+    function duracionTotal(lecciones: Leccion[]): number {
+      return lecciones.reduce((total, leccion) => total + leccion.minutos, 0);
+    }
+
+    console.log(duracionTotal([
+      { titulo: 'Qué es TypeScript', minutos: 6 },
+      { titulo: 'Tipos básicos', minutos: 8 },
+    ]));
+  tests:
+    - name: Suma los minutos de las lecciones
+      stdout: |
+        14
+---
+
+Una **interfaz** da nombre a la forma de un objeto:
+
+```ts
+interface Alumno {
+  nombre: string;
+  correo: string;
+  nivel?: 'basico' | 'avanzado'; // opcional
+}
+```
+
+Cualquier objeto con esas propiedades cumple la interfaz; no hace falta declararlo de forma explícita. Es lo que se llama **tipado estructural**.
+
+## Ejercicio
+
+Completa `duracionTotal` para que sume los minutos de todas las lecciones.

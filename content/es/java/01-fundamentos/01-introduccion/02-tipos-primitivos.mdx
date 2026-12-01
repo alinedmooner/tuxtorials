@@ -1,0 +1,41 @@
+---
+title: Tipos primitivos
+description: int, double, boolean, char y String.
+duration: 8
+type: lectura
+languageVersion: Java 25
+updatedAt: 2026-12-01
+---
+
+Java es de tipado estático: cada variable tiene un tipo fijo.
+
+```java
+int lecciones = 4;
+double nota = 8.5;
+boolean publicado = true;
+char inicial = 'J';
+String curso = "Fundamentos";
+```
+
+Con `var`, el compilador deduce el tipo de una variable local:
+
+```java
+var total = 0;      // int
+var nombre = "Ada"; // String
+```
+
+## Primitivos y objetos
+
+`int`, `double`, `boolean` y `char` son **primitivos**: guardan el valor directamente. `String` es un **objeto**. Por eso los textos se comparan con `equals`, no con `==`:
+
+```java
+"hola".equals(texto); // compara el contenido
+```
+
+## Conversión
+
+```java
+int entero = (int) 8.9;            // 8, trunca
+double real = lecciones;           // 4.0, conversión automática
+int leido = Integer.parseInt("42");
+```

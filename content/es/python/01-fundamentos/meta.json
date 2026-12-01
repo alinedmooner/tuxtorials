@@ -1,0 +1,7 @@
+{
+  "kind": "course",
+  "title": "Fundamentos de Python",
+  "description": "Variables, condiciones y listas, ejecutando Python en el navegador.",
+  "level": "basico",
+  "languageVersion": "Python 3.14"
+}

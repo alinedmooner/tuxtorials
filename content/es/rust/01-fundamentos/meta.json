@@ -1,0 +1,7 @@
+{
+  "kind": "course",
+  "title": "Fundamentos de Rust",
+  "description": "Variables, propiedad y préstamos.",
+  "level": "basico",
+  "languageVersion": "Rust (edición 2024)"
+}

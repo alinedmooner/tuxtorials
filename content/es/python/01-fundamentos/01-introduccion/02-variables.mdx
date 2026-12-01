@@ -1,0 +1,41 @@
+---
+title: Variables y tipos
+description: Nombres, valores y los tipos más comunes.
+duration: 8
+type: lectura
+languageVersion: Python 3.14
+updatedAt: 2026-12-01
+---
+
+Una variable es un nombre que apunta a un valor. Se crea al asignarla:
+
+```python
+curso = "Fundamentos"
+lecciones = 4
+completado = False
+```
+
+Python no pide declarar el tipo: lo sabe por el valor. Puedes preguntarlo con `type`:
+
+```python
+type(lecciones)  # <class 'int'>
+```
+
+## Los tipos que más vas a usar
+
+| Tipo | Ejemplo | Para qué |
+|---|---|---|
+| `int` | `42` | números enteros |
+| `float` | `3.14` | números con decimales |
+| `str` | `"hola"` | texto |
+| `bool` | `True` | verdadero o falso |
+| `None` | `None` | ausencia de valor |
+
+## f-strings
+
+Para mezclar texto y valores, usa una cadena con `f` delante:
+
+```python
+nombre = "Ada"
+print(f"Hola, {nombre}. Tienes {lecciones} lecciones.")
+```

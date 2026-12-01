@@ -1,0 +1,45 @@
+---
+title: Tipos básicos
+description: string, number, boolean, arrays y la inferencia de tipos.
+duration: 8
+type: lectura
+languageVersion: TypeScript 7.0
+updatedAt: 2026-12-01
+---
+
+Los tipos primitivos de TypeScript son los de JavaScript, con nombre propio.
+
+```ts
+const curso: string = 'Fundamentos';
+const lecciones: number = 4;
+const publicado: boolean = true;
+```
+
+## Inferencia
+
+Casi nunca hace falta escribir el tipo. Si asignas un valor, TypeScript lo deduce:
+
+```ts
+const curso = 'Fundamentos'; // string
+let total = 0; // number
+total = 'cero'; // error: string no es asignable a number
+```
+
+La regla práctica: anota los parámetros de las funciones y deja que el compilador deduzca el resto.
+
+## Arrays y tuplas
+
+```ts
+const notas: number[] = [7, 9, 10];
+const par: [string, number] = ['Ada', 36];
+```
+
+## Uniones
+
+Un valor puede admitir varios tipos. El compilador te obliga a comprobar cuál tienes antes de usarlo:
+
+```ts
+function longitud(valor: string | string[]) {
+  return typeof valor === 'string' ? valor.length : valor.join('').length;
+}
+```

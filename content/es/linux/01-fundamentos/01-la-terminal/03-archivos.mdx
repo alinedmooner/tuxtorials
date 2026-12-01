@@ -1,0 +1,39 @@
+---
+title: Trabajar con archivos
+description: Crear, leer, copiar y contar con echo, cat, cp y wc.
+duration: 10
+type: ejercicio
+runtime: linux
+languageVersion: Debian 13 · Bash 5.2
+updatedAt: 2026-12-01
+exercise:
+  filename: script.sh
+  starter: |
+    # 1. Escribe estas tres líneas en notas.txt: uno, dos, tres
+    # 2. Copia notas.txt a copia.txt.
+    # 3. Muestra cuántas líneas tiene copia.txt con: wc -l < copia.txt
+  solution: |
+    printf "uno\ndos\ntres\n" > notas.txt
+    cp notas.txt copia.txt
+    wc -l < copia.txt
+  tests:
+    - name: La copia tiene tres líneas
+      stdout: |
+        3
+---
+
+```bash
+echo "hola" > saludo.txt    # crea o sobrescribe
+echo "otra" >> saludo.txt   # añade al final
+cat saludo.txt              # muestra el contenido
+cp saludo.txt copia.txt     # copia
+mv copia.txt viejo.txt      # mueve o renombra
+rm viejo.txt                # borra, sin papelera
+wc -l saludo.txt            # cuenta líneas
+```
+
+`>` y `>>` **redirigen** la salida de un comando a un archivo. `<` hace lo contrario: usa un archivo como entrada.
+
+## Ejercicio
+
+Crea `notas.txt` con tres líneas, cópialo a `copia.txt` y muestra cuántas líneas tiene la copia.
