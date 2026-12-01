@@ -365,6 +365,28 @@ importers:
 
   packages/config/typescript: {}
 
+  packages/content:
+    dependencies:
+      '@tuxtorials/result':
+        specifier: workspace:*
+        version: link:../result
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@tuxtorials/tsconfig':
+        specifier: workspace:*
+        version: link:../config/typescript
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))
+
   packages/env:
     dependencies:
       '@t3-oss/env-core':
@@ -373,6 +395,21 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 4.6.7
+    devDependencies:
+      '@tuxtorials/tsconfig':
+        specifier: workspace:*
+        version: link:../config/typescript
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))
+
+  packages/result:
     devDependencies:
       '@tuxtorials/tsconfig':
         specifier: workspace:*

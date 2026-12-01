@@ -1,0 +1,24 @@
+{
+  "name": "@tuxtorials/content",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Course content model: frontmatter schemas, catalogue (track, course, module, lesson), prerequisites and navigation.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tuxtorials/result": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tuxtorials/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
