@@ -41,7 +41,7 @@ export interface CodeEditorProps {
   /** Imperative handle. */
   ref?: Ref<CodeEditorHandle>;
   /** Extra class names of the wrapper. */
-  className?: string;
+  className?: string | undefined;
 }
 
 /**

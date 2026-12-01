@@ -5,8 +5,8 @@
   "description": "tuxtorials learner-facing app: catalog, courses, lessons and dashboard.",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/copy-pyodide.mjs && next dev",
+    "build": "node scripts/copy-pyodide.mjs && next build",
     "start": "next start",
     "typecheck": "fumadocs-mdx && next typegen && tsc --noEmit",
     "test": "vitest run",

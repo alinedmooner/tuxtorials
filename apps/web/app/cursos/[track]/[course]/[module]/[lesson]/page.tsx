@@ -14,6 +14,7 @@ import { Breadcrumbs, type Crumb } from '@/components/course/breadcrumbs';
 import { CourseOutline } from '@/components/course/course-outline';
 import { LessonPager } from '@/components/course/lesson-pager';
 import { Toc } from '@/components/course/toc';
+import { Exercise } from '@/components/exercise/exercise';
 import { JsonLd } from '@/components/json-ld';
 import { getCatalog, getLessonDocument } from '@/lib/content/catalog';
 import { courseHref, formatLessonMeta, lessonHref, trackHref } from '@/lib/content/format';
@@ -109,6 +110,17 @@ export default async function LessonPage({ params }: { params: Params }) {
         <div className="lesson-prose">
           <Body components={lessonComponents} />
         </div>
+        {lesson.exercise && lesson.runtime ? (
+          <Exercise
+            lessonKey={lesson.key}
+            runtime={lesson.runtime}
+            exercise={{
+              ...lesson.exercise,
+              // Hidden tests are graded on the server; they never reach the browser.
+              tests: lesson.exercise.tests.filter((test) => !test.hidden),
+            }}
+          />
+        ) : null}
         <LessonPager previous={previous} next={next} />
       </article>
       <aside className={styles.toc}>

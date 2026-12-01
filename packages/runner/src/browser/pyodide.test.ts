@@ -46,9 +46,12 @@ function fakePyodideLoader() {
 function setup() {
   const workers: FakeWorker[] = [];
   const runner = new PyodideRunner('https://tux.test/pyodide/', (source) => {
-    const worker = vmWorker(source.replace(/await import\([^)]*\)/, '({ loadPyodide })'), {
-      loadPyodide: fakePyodideLoader(),
-    });
+    const worker = vmWorker(
+      source.replace(/import\("[^"]*"\)/, 'Promise.resolve({ loadPyodide })'),
+      {
+        loadPyodide: fakePyodideLoader(),
+      },
+    );
     workers.push(worker);
     return worker;
   });
@@ -58,7 +61,7 @@ function setup() {
 describe('pyodideWorkerSource', () => {
   it('loads Pyodide from the self-hosted index URL', () => {
     expect(pyodideWorkerSource('https://tux.test/pyodide/')).toContain(
-      'await import("https://tux.test/pyodide/pyodide.mjs")',
+      'import("https://tux.test/pyodide/pyodide.mjs")',
     );
   });
 });
