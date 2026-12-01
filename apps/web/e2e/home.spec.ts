@@ -15,18 +15,19 @@ test.describe('home', () => {
     await expect(page.getByRole('link', { name: 'Ver cursos' })).toHaveAttribute('href', '/cursos');
   });
 
-  test('has no detectable accessibility violations in either theme', async ({ page }) => {
-    await page.goto('/');
-    for (const theme of ['light', 'dark']) {
-      await page.evaluate((value) => {
-        document.documentElement.dataset['theme'] = value;
-      }, theme);
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`has no detectable accessibility violations in the ${colorScheme} theme`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/');
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
         .analyze();
-      expect(results.violations, theme).toEqual([]);
-    }
-  });
+
+      expect(results.violations).toEqual([]);
+    });
+  }
 
   test('remembers the chosen theme across visits', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
