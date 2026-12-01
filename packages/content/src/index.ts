@@ -32,3 +32,10 @@ export {
   type Runtime,
 } from './schemas.ts';
 export { parseSegment, type Segment } from './segments.ts';
+export {
+  catalogSnapshot,
+  type CatalogSnapshot,
+  type SnapshotCourse,
+  type SnapshotLesson,
+  type SnapshotModule,
+} from './snapshot.ts';

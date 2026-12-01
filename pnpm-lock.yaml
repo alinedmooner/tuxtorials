@@ -376,6 +376,9 @@ importers:
       '@tuxtorials/content':
         specifier: workspace:*
         version: link:../../packages/content
+      '@tuxtorials/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@tuxtorials/editor':
         specifier: workspace:*
         version: link:../../packages/editor
