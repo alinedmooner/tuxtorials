@@ -1,0 +1,6 @@
+{
+  "kind": "track",
+  "title": "Go",
+  "description": "Un lenguaje simple y compilado, pensado para servicios concurrentes.",
+  "order": 4
+}

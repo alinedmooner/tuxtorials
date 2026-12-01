@@ -1,0 +1,7 @@
+{
+  "kind": "course",
+  "title": "Fundamentos de Java",
+  "description": "Del primer programa a los bucles, con Java 25.",
+  "level": "basico",
+  "languageVersion": "Java 25"
+}

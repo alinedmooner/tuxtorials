@@ -8,6 +8,7 @@ packages:
 
 catalog:
   # runtime
+  yaml: 2.9.1
   next: 16.4.6
   babel-plugin-react-compiler: 1.0.0
   react: 19.3.1

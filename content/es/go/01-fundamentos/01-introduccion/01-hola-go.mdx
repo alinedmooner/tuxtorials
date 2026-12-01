@@ -1,0 +1,49 @@
+---
+title: Hola, Go
+description: Paquetes, imports y la función main.
+duration: 6
+type: ejercicio
+runtime: sandbox-go
+languageVersion: Go 1.27
+updatedAt: 2026-12-01
+exercise:
+  filename: main.go
+  starter: |
+    package main
+
+    import "fmt"
+
+    func main() {
+    	// Muestra: Hola, Go
+    }
+  solution: |
+    package main
+
+    import "fmt"
+
+    func main() {
+    	fmt.Println("Hola, Go")
+    }
+  tests:
+    - name: Muestra el saludo
+      stdout: |
+        Hola, Go
+---
+
+Todo programa de Go empieza en el paquete `main`, en la función `main`:
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Hola")
+}
+```
+
+Go es estricto con lo que sobra: un import que no usas o una variable sin leer son errores de compilación. Así el código se mantiene limpio.
+
+## Ejercicio
+
+Haz que el programa muestre `Hola, Go`. Fíjate en que el starter ya importa `fmt`: si no lo usas, no compilará.

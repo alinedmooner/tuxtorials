@@ -1,0 +1,7 @@
+{
+  "kind": "course",
+  "title": "Fundamentos de TypeScript",
+  "description": "Tipos, funciones e interfaces, con ejercicios que se ejecutan en el navegador.",
+  "level": "basico",
+  "languageVersion": "TypeScript 7.0"
+}

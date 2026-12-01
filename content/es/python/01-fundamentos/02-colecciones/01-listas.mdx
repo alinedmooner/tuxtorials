@@ -1,0 +1,54 @@
+---
+title: Listas
+description: Guarda varios valores en orden y recórrelos.
+duration: 10
+type: ejercicio
+runtime: pyodide
+languageVersion: Python 3.14
+updatedAt: 2026-12-01
+exercise:
+  filename: main.py
+  starter: |
+    temarios = ["Java", "TypeScript", "Python", "Go", "Rust", "Linux"]
+
+    # Muestra cuántos temarios hay y, después, los temarios en orden alfabético,
+    # uno por línea.
+  solution: |
+    temarios = ["Java", "TypeScript", "Python", "Go", "Rust", "Linux"]
+
+    print(len(temarios))
+    for temario in sorted(temarios):
+        print(temario)
+  tests:
+    - name: Cuenta y ordena los temarios
+      stdout: |
+        6
+        Go
+        Java
+        Linux
+        Python
+        Rust
+        TypeScript
+---
+
+Una lista guarda valores en orden, entre corchetes:
+
+```python
+notas = [7, 9, 10]
+notas.append(8)      # añade al final
+notas[0]             # 7, el primer elemento
+len(notas)           # 4
+```
+
+Recorre una lista con `for`:
+
+```python
+for nota in notas:
+    print(nota)
+```
+
+`sorted(lista)` devuelve una copia ordenada; `lista.sort()` ordena la lista original.
+
+## Ejercicio
+
+Muestra cuántos temarios hay y, después, cada temario en orden alfabético, uno por línea.

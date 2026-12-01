@@ -1,0 +1,50 @@
+---
+title: Hola, Rust
+description: fn main, macros y variables inmutables.
+duration: 6
+type: ejercicio
+runtime: sandbox-rust
+languageVersion: Rust (edición 2024)
+updatedAt: 2026-12-01
+exercise:
+  filename: main.rs
+  starter: |
+    fn main() {
+        let lenguaje = "Rust";
+        // Muestra: Hola, Rust
+    }
+  solution: |
+    fn main() {
+        let lenguaje = "Rust";
+        println!("Hola, {lenguaje}");
+    }
+  tests:
+    - name: Muestra el saludo
+      stdout: |
+        Hola, Rust
+---
+
+`println!` es una **macro** (de ahí el `!`). Interpola variables entre llaves:
+
+```rust
+fn main() {
+    let nombre = "Ada";
+    println!("Hola, {nombre}");
+}
+```
+
+## Inmutable por defecto
+
+```rust
+let total = 0;
+total += 1; // error: no se puede asignar dos veces a una variable inmutable
+
+let mut contador = 0;
+contador += 1; // bien
+```
+
+Rust te obliga a decir qué cambia. Leer código ajeno es más fácil cuando lo mutable está marcado.
+
+## Ejercicio
+
+Usa `println!` para mostrar `Hola, Rust` a partir de la variable `lenguaje`.

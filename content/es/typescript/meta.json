@@ -1,0 +1,6 @@
+{
+  "kind": "track",
+  "title": "TypeScript",
+  "description": "JavaScript con tipos: errores detectados antes de ejecutar.",
+  "order": 1
+}

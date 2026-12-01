@@ -1,0 +1,7 @@
+{
+  "kind": "course",
+  "title": "Fundamentos de Go",
+  "description": "Paquetes, variables, slices y funciones.",
+  "level": "basico",
+  "languageVersion": "Go 1.27"
+}

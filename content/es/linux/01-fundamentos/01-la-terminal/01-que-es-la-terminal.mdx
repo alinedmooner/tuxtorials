@@ -1,0 +1,33 @@
+---
+title: Qué es la terminal
+description: El shell, los comandos y cómo leer un prompt.
+duration: 6
+type: lectura
+languageVersion: Debian 13 · Bash 5.2
+updatedAt: 2026-12-01
+---
+
+La **terminal** es un programa que te deja escribir órdenes al sistema. Quien las interpreta es el **shell**; en este curso, Bash.
+
+```bash
+ada@tux:~/proyectos$ ls
+```
+
+El **prompt** te dice quién eres (`ada`), en qué máquina (`tux`) y dónde estás (`~/proyectos`). `~` es tu carpeta personal.
+
+## Anatomía de un comando
+
+```bash
+ls -l --all /etc
+```
+
+- `ls` es el **comando**.
+- `-l` y `--all` son **opciones**: cambian su comportamiento.
+- `/etc` es un **argumento**: sobre qué actúa.
+
+## Pedir ayuda
+
+```bash
+man ls      # el manual completo
+ls --help   # un resumen
+```

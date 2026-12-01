@@ -1,0 +1,6 @@
+{
+  "kind": "track",
+  "title": "Rust",
+  "description": "Rendimiento de bajo nivel con seguridad de memoria comprobada al compilar.",
+  "order": 5
+}

@@ -1,0 +1,39 @@
+---
+title: Navegar por directorios
+description: pwd, cd, ls y mkdir.
+duration: 10
+type: ejercicio
+runtime: linux
+languageVersion: Debian 13 · Bash 5.2
+updatedAt: 2026-12-01
+exercise:
+  filename: script.sh
+  starter: |
+    # 1. Crea la carpeta proyecto/src (con las carpetas intermedias).
+    # 2. Entra en proyecto/src.
+    # 3. Muestra el nombre de la carpeta actual con: basename "$(pwd)"
+  solution: |
+    mkdir -p proyecto/src
+    cd proyecto/src
+    basename "$(pwd)"
+  tests:
+    - name: Termina dentro de src
+      stdout: |
+        src
+---
+
+Cuatro comandos bastan para moverte:
+
+```bash
+pwd               # muestra el directorio actual
+ls                # lista su contenido
+cd carpeta        # entra en una carpeta
+cd ..             # sube un nivel
+mkdir -p a/b/c    # crea carpetas, con las intermedias
+```
+
+Las rutas que empiezan por `/` son **absolutas**; el resto son **relativas** al directorio actual.
+
+## Ejercicio
+
+Escribe un script que cree `proyecto/src`, entre en ella y muestre el nombre de la carpeta actual. Se ejecuta en un contenedor Linux efímero, sin red.

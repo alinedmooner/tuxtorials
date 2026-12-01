@@ -1,0 +1,44 @@
+---
+title: Propiedad
+description: Cada valor tiene un dueño y se libera cuando el dueño sale de ámbito.
+duration: 10
+type: lectura
+languageVersion: Rust (edición 2024)
+updatedAt: 2026-12-01
+---
+
+Rust gestiona la memoria sin recolector de basura gracias a tres reglas:
+
+1. Cada valor tiene un **dueño**.
+2. Solo hay un dueño a la vez.
+3. Cuando el dueño sale de ámbito, el valor se libera.
+
+## Mover
+
+Asignar un `String` a otra variable **mueve** la propiedad:
+
+```rust
+let a = String::from("hola");
+let b = a;
+println!("{a}"); // error: a se movió a b
+```
+
+Después del movimiento, `a` ya no es válida. Así nunca hay dos dueños liberando la misma memoria.
+
+## Copiar
+
+Los tipos pequeños de tamaño fijo, como los enteros, se **copian**:
+
+```rust
+let x = 5;
+let y = x;
+println!("{x} {y}"); // bien: i32 implementa Copy
+```
+
+## Clonar
+
+Si de verdad necesitas dos copias de un dato en el heap, pídelo de forma explícita:
+
+```rust
+let b = a.clone();
+```

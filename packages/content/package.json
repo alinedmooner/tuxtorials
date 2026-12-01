@@ -5,7 +5,8 @@
   "description": "Course content model: frontmatter schemas, catalogue (track, course, module, lesson), prerequisites and navigation.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./fs": "./src/fs.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -13,6 +14,7 @@
   },
   "dependencies": {
     "@tuxtorials/result": "workspace:*",
+    "yaml": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

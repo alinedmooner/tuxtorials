@@ -1,0 +1,52 @@
+---
+title: Condicionales
+description: Decide qué hacer con if, elif y else.
+duration: 10
+type: ejercicio
+runtime: pyodide
+languageVersion: Python 3.14
+updatedAt: 2026-12-01
+exercise:
+  filename: main.py
+  starter: |
+    def calificar(nota):
+        # Devuelve "sobresaliente" (9 o más), "aprobado" (5 o más) o "suspenso".
+        return ""
+
+    for nota in [10, 7, 3]:
+        print(calificar(nota))
+  solution: |
+    def calificar(nota):
+        if nota >= 9:
+            return "sobresaliente"
+        elif nota >= 5:
+            return "aprobado"
+        else:
+            return "suspenso"
+
+    for nota in [10, 7, 3]:
+        print(calificar(nota))
+  tests:
+    - name: Califica 10, 7 y 3
+      stdout: |
+        sobresaliente
+        aprobado
+        suspenso
+---
+
+`if` ejecuta un bloque solo si la condición es verdadera. En Python los bloques se marcan con la **sangría**, no con llaves:
+
+```python
+if minutos > 60:
+    print("Lección larga")
+elif minutos > 20:
+    print("Lección media")
+else:
+    print("Lección corta")
+```
+
+Las comparaciones devuelven `True` o `False`: `==`, `!=`, `<`, `<=`, `>`, `>=`. Combínalas con `and`, `or` y `not`.
+
+## Ejercicio
+
+Completa `calificar` para que devuelva `sobresaliente` con 9 o más, `aprobado` con 5 o más y `suspenso` en otro caso.
