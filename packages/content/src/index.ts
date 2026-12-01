@@ -1,0 +1,33 @@
+/**
+ * Public API of the content model.
+ *
+ * @packageDocumentation
+ */
+export {
+  buildCatalog,
+  type Catalog,
+  type CatalogIssue,
+  type ContentEntry,
+  type Course,
+  type Lesson,
+  type Module,
+  type Track,
+} from './catalog';
+export { courseLessons, lessonNeighbours, type LessonNeighbours } from './navigation';
+export {
+  LESSON_TYPES,
+  LEVELS,
+  META_KINDS,
+  RUNTIMES,
+  exerciseSchema,
+  exerciseTestSchema,
+  lessonFrontmatterSchema,
+  metaSchema,
+  type LessonFrontmatter,
+  type LessonType,
+  type Level,
+  type Meta,
+  type MetaKind,
+  type Runtime,
+} from './schemas';
+export { parseSegment, type Segment } from './segments';
