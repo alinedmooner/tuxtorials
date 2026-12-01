@@ -11,10 +11,12 @@
     "typecheck": "fumadocs-mdx && next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "postinstall": "fumadocs-mdx"
+    "postinstall": "fumadocs-mdx",
+    "content:sync": "node --env-file-if-exists=../../.env scripts/sync-content.ts"
   },
   "dependencies": {
     "@tuxtorials/content": "workspace:*",
+    "@tuxtorials/db": "workspace:*",
     "@tuxtorials/editor": "workspace:*",
     "@tuxtorials/env": "workspace:*",
     "@tuxtorials/result": "workspace:*",

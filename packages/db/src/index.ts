@@ -13,3 +13,11 @@ export {
   type Submission,
 } from './repositories/submissions.ts';
 export * as schema from './schema/index.ts';
+export {
+  ContentIndexRepository,
+  type IndexCourse,
+  type IndexLesson,
+  type IndexModule,
+  type IndexSnapshot,
+  type SyncReport,
+} from './repositories/content-index.ts';

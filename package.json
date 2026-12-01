@@ -16,7 +16,8 @@
     "test:e2e": "turbo run test:e2e",
     "db:up": "docker compose -f docker/compose.yaml up -d --wait db",
     "db:down": "docker compose -f docker/compose.yaml down",
-    "db:migrate": "pnpm --filter @tuxtorials/db db:migrate"
+    "db:migrate": "pnpm --filter @tuxtorials/db db:migrate",
+    "content:sync": "pnpm --filter @tuxtorials/web content:sync"
   },
   "devDependencies": {
     "@commitlint/cli": "catalog:",
