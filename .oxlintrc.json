@@ -88,6 +88,12 @@
         "checkGetters": true,
         "checkSetters": true
       }
+    ],
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "@testing-library/jest-dom/vitest", "server-only", "client-only"]
+      }
     ]
   },
   "overrides": [
@@ -95,6 +101,12 @@
       "files": ["**/*.test.ts", "**/*.test.tsx", "**/e2e/**"],
       "rules": {
         "typescript/no-non-null-assertion": "off"
+      }
+    },
+    {
+      "files": ["packages/**"],
+      "rules": {
+        "nextjs/no-html-link-for-pages": "off"
       }
     }
   ],
