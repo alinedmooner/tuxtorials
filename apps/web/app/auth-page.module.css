@@ -1,0 +1,17 @@
+/* Sign-in and sign-up pages: one narrow card centred in the first screen. */
+.page {
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-16);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-6);
+  width: min(100%, 26rem);
+}
+
+.alt {
+  font: var(--type-small);
+  color: var(--text-secondary);
+}

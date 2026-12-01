@@ -4,7 +4,6 @@
  * @packageDocumentation
  */
 export { createDatabase, type Database, type Db } from './client.ts';
-export { runMigrations } from './migrate.ts';
 export { EnrollmentRepository } from './repositories/enrollments.ts';
 export { ProgressRepository, type CourseProgress } from './repositories/progress.ts';
 export {

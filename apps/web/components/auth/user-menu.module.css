@@ -1,0 +1,28 @@
+/* User menu: name, dashboard and admin links, sign-out. */
+.menu {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.name {
+  max-width: 12rem;
+  overflow: hidden;
+  font: var(--type-small);
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Keeps the header from shifting while the session loads. */
+.placeholder {
+  display: inline-block;
+  width: 5rem;
+  height: var(--btn-h-sm);
+}
+
+@media (width <= 640px) {
+  .name {
+    display: none;
+  }
+}

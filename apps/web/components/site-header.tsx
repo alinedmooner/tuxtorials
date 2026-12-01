@@ -6,6 +6,7 @@
 import { Logo } from '@tuxtorials/ui';
 import Link from 'next/link';
 
+import { UserMenu } from './auth/user-menu';
 import { SearchDialog } from './search/search-dialog';
 import styles from './site-header.module.css';
 import { ThemeToggle } from './theme-toggle';
@@ -38,6 +39,7 @@ export function SiteHeader() {
         </nav>
         <SearchDialog />
         <ThemeToggle />
+        <UserMenu />
       </div>
     </header>
   );

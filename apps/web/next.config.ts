@@ -10,6 +10,8 @@ import { buildSecurityHeaders } from './lib/security-headers';
 
 /** Internal workspace packages that ship TypeScript source. */
 const INTERNAL_PACKAGES = [
+  '@tuxtorials/auth',
+  '@tuxtorials/db',
   '@tuxtorials/editor',
   '@tuxtorials/runner',
   '@tuxtorials/ui',
