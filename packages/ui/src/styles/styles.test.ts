@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * Integrity checks for the design system stylesheets: layer order, token
  * references, theme scoping and self-hosted font files.
