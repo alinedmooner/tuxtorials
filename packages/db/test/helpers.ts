@@ -8,7 +8,7 @@ import { sql } from 'drizzle-orm';
 import { inject } from 'vitest';
 
 import { createDatabase, type Database } from '../src/client.ts';
-import { course, lesson, module, user } from '../src/schema/index.ts';
+import { course, courseModule, lesson, user } from '../src/schema/index.ts';
 
 /**
  * Connects to the test database.
@@ -62,9 +62,9 @@ export async function seedCourse(database: Database): Promise<string> {
     .returning({ id: course.id });
   if (!created) throw new Error('course not created');
   const [chapter] = await database.db
-    .insert(module)
+    .insert(courseModule)
     .values({ courseId: created.id, key: 'go/fundamentos/intro', title: 'Intro', position: 1 })
-    .returning({ id: module.id });
+    .returning({ id: courseModule.id });
   if (!chapter) throw new Error('module not created');
   await database.db.insert(lesson).values(
     ['hola', 'tipos', 'slices'].map((slug, index) => ({
