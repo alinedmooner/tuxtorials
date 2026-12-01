@@ -1,0 +1,22 @@
+{
+  "name": "@tuxtorials/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "tuxtorials design system: Alined Labs tokens, CSS classes and typed React components.",
+  "type": "module",
+  "exports": {
+    "./styles.css": "./src/styles/index.css",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@tuxtorials/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "postcss": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
