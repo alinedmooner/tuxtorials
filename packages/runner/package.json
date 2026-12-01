@@ -1,0 +1,24 @@
+{
+  "name": "@tuxtorials/runner",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Code execution contract shared by every runtime, the adapter registry, decorators and exercise grading.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tuxtorials/content": "workspace:*",
+    "@tuxtorials/result": "workspace:*"
+  },
+  "devDependencies": {
+    "@tuxtorials/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
