@@ -109,7 +109,7 @@ export function Playground({
   return (
     <section className={styles.playground} aria-label="Ejercicio interactivo">
       <div className={styles.toolbar}>
-        <span className="al-eyebrow">
+        <span className={`al-mono ${styles.file}`}>
           {exercise.filename ?? DEFAULT_FILENAMES[runtime]} · {language}
         </span>
         <div className="al-cluster">
@@ -171,7 +171,7 @@ export function Playground({
         {outcome?.kind === 'error' ? <p className={styles.error}>{outcome.message}</p> : null}
         {outcome?.kind === 'result' ? (
           <>
-            {outcome.value.stdout || outcome.value.stderr ? (
+            {outcome.value.stdout.trim() || outcome.value.stderr.trim() ? (
               <pre className={styles.console}>
                 {outcome.value.stdout ? <span>{outcome.value.stdout.trimEnd()}</span> : null}
                 {outcome.value.stderr ? (
