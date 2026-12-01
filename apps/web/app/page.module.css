@@ -1,0 +1,39 @@
+/* Home page layout: hero on the first screen, then the tracks grid. */
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: start;
+  padding-block: var(--space-24) var(--space-16);
+}
+
+.title {
+  font: var(--type-display);
+  letter-spacing: var(--tracking-tighter);
+}
+
+.lead {
+  max-width: var(--measure);
+  font: var(--type-lead);
+  color: var(--text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--grid-gutter);
+  padding: 0;
+  margin: var(--space-8) 0 0;
+  list-style: none;
+}
+
+/* Cards fill their grid cell. */
+.grid > li > * {
+  height: 100%;
+}
+
+/* The ramp is fixed, not fluid: drop two steps on small screens. */
+@media (width <= 640px) {
+  .title {
+    font: var(--type-h2);
+  }
+}
