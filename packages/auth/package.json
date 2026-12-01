@@ -22,7 +22,12 @@
     "@testcontainers/postgresql": "catalog:",
     "@tuxtorials/tsconfig": "workspace:*",
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
   }
 }
