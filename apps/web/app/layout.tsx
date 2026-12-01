@@ -8,6 +8,7 @@ import '@tuxtorials/ui/styles.css';
 import './app.css';
 import './lesson-prose.css';
 
+import { publicEnv } from '@tuxtorials/env/public';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
@@ -17,6 +18,9 @@ import { themeInitScript } from '@/lib/theme';
 
 /** Default metadata; pages extend it. */
 export const metadata: Metadata = {
+  metadataBase: new URL(publicEnv.NEXT_PUBLIC_APP_URL),
+  alternates: { canonical: './' },
+  openGraph: { siteName: 'tuxtorials', locale: 'es_ES', type: 'website' },
   title: { default: 'tuxtorials', template: '%s · tuxtorials' },
   description:
     'Cursos interactivos de programación: Java, TypeScript, Python, Go, Rust y Linux, con ejercicios que se ejecutan en la lección.',

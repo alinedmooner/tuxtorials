@@ -6,16 +6,19 @@
  * @packageDocumentation
  */
 import { lessonNeighbours } from '@tuxtorials/content';
+import { publicEnv } from '@tuxtorials/env/public';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { Breadcrumbs } from '@/components/course/breadcrumbs';
+import { Breadcrumbs, type Crumb } from '@/components/course/breadcrumbs';
 import { CourseOutline } from '@/components/course/course-outline';
 import { LessonPager } from '@/components/course/lesson-pager';
 import { Toc } from '@/components/course/toc';
+import { JsonLd } from '@/components/json-ld';
 import { getCatalog, getLessonDocument } from '@/lib/content/catalog';
-import { courseHref, formatLessonMeta, trackHref } from '@/lib/content/format';
+import { courseHref, formatLessonMeta, lessonHref, trackHref } from '@/lib/content/format';
 import { lessonComponents } from '@/lib/content/mdx-components';
+import { breadcrumbJsonLd } from '@/lib/seo/json-ld';
 
 import styles from './lesson.module.css';
 
@@ -76,9 +79,20 @@ export default async function LessonPage({ params }: { params: Params }) {
 
   const { previous, next } = lessonNeighbours(catalog, lesson.key);
   const Body = document.body;
+  const crumbs: Crumb[] = [
+    { label: 'Cursos', href: '/cursos' },
+    { label: track.title, href: trackHref(track.slug) },
+    { label: course.title, href: courseHref(course.key) },
+    { label: lesson.title },
+  ];
+  const trail = crumbs.map((crumb) => ({
+    label: crumb.label,
+    href: crumb.href ?? lessonHref(lesson.key),
+  }));
 
   return (
     <div className={`al-container ${styles.layout}`}>
+      <JsonLd data={breadcrumbJsonLd(trail, publicEnv.NEXT_PUBLIC_APP_URL)} />
       <aside className={styles.outline}>
         <details className={styles.outlineToggle} open>
           <summary className="al-eyebrow">Temario</summary>
@@ -87,14 +101,7 @@ export default async function LessonPage({ params }: { params: Params }) {
       </aside>
       <article className={styles.article}>
         <header className={styles.header}>
-          <Breadcrumbs
-            items={[
-              { label: 'Cursos', href: '/cursos' },
-              { label: track.title, href: trackHref(track.slug) },
-              { label: course.title, href: courseHref(course.key) },
-              { label: lesson.title },
-            ]}
-          />
+          <Breadcrumbs items={crumbs} />
           <h1>{lesson.title}</h1>
           <p className={styles.lead}>{lesson.description}</p>
           <p className={styles.meta}>{formatLessonMeta(lesson)}</p>
