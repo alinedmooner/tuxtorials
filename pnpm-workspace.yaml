@@ -1,0 +1,13 @@
+# Workspace layout and the single source of truth for dependency versions.
+# Every external dependency is pinned here (exact versions) and referenced
+# from package.json files as "catalog:".
+packages:
+  - apps/*
+  - packages/*
+  - packages/config/*
+
+catalog:
+  # tooling
+  turbo: 2.11.13
+  typescript: 7.0.2
+  "@types/node": 26.6.11
