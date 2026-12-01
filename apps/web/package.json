@@ -21,6 +21,7 @@
     "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",
     "next": "catalog:",
+    "pyodide": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "server-only": "catalog:"

@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./testing": "./src/testing.ts"
+    "./testing": "./src/testing.ts",
+    "./browser": "./src/browser/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -15,6 +16,7 @@
   "dependencies": {
     "@tuxtorials/content": "workspace:*",
     "@tuxtorials/result": "workspace:*",
+    "sucrase": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
