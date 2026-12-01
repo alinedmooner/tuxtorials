@@ -46,11 +46,13 @@ Internal packages are "just-in-time": they export TypeScript source and the Next
 
 ```sh
 pnpm install            # also installs Node 26 and the git hooks
+pnpm db:up              # Postgres 18 in Docker (docker/compose.yaml)
+pnpm db:migrate         # apply the Drizzle migrations to DATABASE_URL
 pnpm dev                # every app in watch mode
 pnpm lint               # oxlint + stylelint in every package
 pnpm format             # oxfmt + stylelint --fix
 pnpm typecheck          # tsc --noEmit in every package
-pnpm test               # Vitest in every package
+pnpm test               # Vitest in every package (db integration tests start their own Postgres with Testcontainers)
 pnpm test:e2e           # Playwright against the production build
 pnpm build              # production build
 pnpm --filter <pkg> <script>   # run a script in a single package
@@ -112,6 +114,7 @@ Pick the pattern that fits the problem; do not add indirection without a reason.
 - Validate every input that crosses a trust boundary with Zod (Server Actions, Route Handlers, frontmatter, environment).
 - Secrets only through `packages/env`. Never read `process.env` directly elsewhere.
 - Server-only modules import `server-only`.
+- Schema changes: edit `packages/db/src/schema`, then `pnpm --filter @tuxtorials/db db:generate --name <change>` and commit the generated SQL. Never edit a migration that is already on `main`.
 
 ## UI and design system
 

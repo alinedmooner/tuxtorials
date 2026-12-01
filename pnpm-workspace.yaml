@@ -8,6 +8,8 @@ packages:
 
 catalog:
   # runtime
+  drizzle-orm: 0.45.4
+  postgres: 4.2.0
   sucrase: 3.35.1
   pyodide: 314.0.8
   codemirror: 6.0.2
@@ -34,6 +36,8 @@ catalog:
   zod: 4.6.7
   '@t3-oss/env-core': 0.13.11
   # testing
+  drizzle-kit: 0.31.11
+  '@testcontainers/postgresql': 12.2.2
   '@types/mdx': 2.0.14
   '@playwright/test': 1.65.2
   '@axe-core/playwright': 4.14.1
@@ -66,6 +70,11 @@ catalog:
 allowBuilds:
   esbuild: true
   lefthook: true
+  # Optional native speed-ups pulled in by Testcontainers (docker-modem); the
+  # pure JS fallbacks are enough, so their install scripts stay blocked.
+  cpu-features: false
+  ssh2: false
+  protobufjs: false
 
 minimumReleaseAgeExclude:
   - eslint-plugin-jsdoc@65.6.3
