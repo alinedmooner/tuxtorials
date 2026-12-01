@@ -1,0 +1,14 @@
+/* Site footer: a hairline and one line of small print. */
+.footer {
+  padding-block: var(--space-8);
+  margin-top: var(--space-24);
+  font: var(--type-small);
+  border-top: var(--hairline);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: space-between;
+}

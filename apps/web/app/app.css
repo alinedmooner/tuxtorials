@@ -1,0 +1,20 @@
+/*
+ * App-level layout rules that the design system leaves to the product:
+ * a full-height column so the footer sits at the bottom on short pages.
+ */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Vertical rhythm helper for simple stacked pages. */
+.al-stack {
+  display: grid;
+  gap: var(--space-4);
+}

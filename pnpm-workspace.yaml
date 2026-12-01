@@ -16,8 +16,8 @@ catalog:
   zod: 4.6.7
   '@t3-oss/env-core': 0.13.11
   # testing
-  "@playwright/test": 1.65.2
-  "@axe-core/playwright": 4.14.1
+  '@playwright/test': 1.65.2
+  '@axe-core/playwright': 4.14.1
   '@types/react': 19.3.3
   '@types/react-dom': 19.3.0
   '@testing-library/react': 16.3.3
