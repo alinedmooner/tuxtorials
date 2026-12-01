@@ -93,7 +93,8 @@
       {
         "allow": ["**/*.css", "@testing-library/jest-dom/vitest", "server-only", "client-only"]
       }
-    ]
+    ],
+    "jsx-a11y/prefer-tag-over-role": "off"
   },
   "overrides": [
     {
