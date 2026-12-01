@@ -44,7 +44,7 @@ describe('Tooltip', () => {
     const trigger = screen.getByRole('button');
     const tooltip = screen.getByRole('tooltip', { hidden: true });
 
-    fireEvent.mouseEnter(trigger.parentElement!);
+    fireEvent.mouseEnter(trigger);
     act(() => {
       vi.advanceTimersByTime(0);
     });

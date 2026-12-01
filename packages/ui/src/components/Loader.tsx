@@ -33,7 +33,6 @@ export function Loader({ size = 16, label = 'Cargando', className, ...rest }: Lo
   return (
     <svg
       className={cx('al-loader', className)}
-      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the loader is inline SVG inside buttons and text; <output> cannot hold SVG geometry.
       role="status"
       aria-label={label}
       width={size}
