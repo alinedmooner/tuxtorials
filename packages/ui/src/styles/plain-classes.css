@@ -1,0 +1,28 @@
+/* PLAIN STYLE · class overrides (tokens are in tokens/plain.css). Mono eyebrows and indices become sentence-case Onest labels; section index numbers are hidden; interactive cards change tone on hover instead of border. */
+[data-style="plain"] :is(.al-eyebrow,.al-card__eyebrow,.al-section__index,.al-badge--mono,.al-logo__small) {
+  font: var(--type-label);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
+}
+
+[data-style="plain"] :is(.al-card__meta,.al-tab__count,.al-control__affix) {
+  font-family: var(--font-sans);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
+}
+
+[data-style="plain"] .al-section__index {
+  padding-top: 8px;
+}
+
+[data-style="plain"] .al-section__index b {
+  display: none;
+}
+
+[data-style="plain"] .al-section__index b + .al-section__label::before {
+  content: none;
+}
+
+[data-style="plain"] .al-card--interactive:hover {
+  background: var(--surface-tone-hover);
+}

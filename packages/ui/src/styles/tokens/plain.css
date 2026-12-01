@@ -1,0 +1,24 @@
+/* PLAIN STYLE · token overrides. Opt in with data-style="plain" on <html> or any ancestor; works with both themes.
+   Hairline rules and 1px card borders give way to tone and space; every 4–16px radius becomes square (pills and circles stay).
+   Form controls keep their 1px borders: an input needs a visible boundary. Class-level changes are in components/plain.css. */
+[data-style="plain"], [data-style="plain"] [data-theme] {
+  --bg: var(--bg-base);
+  --surface-card: var(--surface-tone);
+  --border-hairline: transparent;
+  --hairline: var(--border-w) solid transparent;
+  --rule-strong: var(--border-w) solid transparent;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-control: 0;
+  --radius-card: 0;
+  --radius-dialog: 0;
+  --card-border: transparent;
+  --card-border-hover: transparent;
+  --card-media-bg: var(--surface-tone-hover);
+  --section-rule: transparent;
+  --section-rule-soft: transparent;
+  --section-pad-t: 0;
+  --tabs-border: transparent;
+}
