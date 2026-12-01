@@ -4,15 +4,18 @@
  * @packageDocumentation
  */
 import { courseLessons } from '@tuxtorials/content';
+import { publicEnv } from '@tuxtorials/env/public';
 import { Card } from '@tuxtorials/ui';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { Breadcrumbs } from '@/components/course/breadcrumbs';
+import { JsonLd } from '@/components/json-ld';
 import { CourseOutline } from '@/components/course/course-outline';
 import { getCatalog } from '@/lib/content/catalog';
 import { courseHref, lessonHref, LEVEL_LABELS, trackHref } from '@/lib/content/format';
+import { courseJsonLd } from '@/lib/seo/json-ld';
 
 import styles from '../../cursos.module.css';
 
@@ -66,6 +69,7 @@ export default async function CoursePage({ params }: { params: Params }) {
 
   return (
     <div className="al-container">
+      <JsonLd data={courseJsonLd(course, publicEnv.NEXT_PUBLIC_APP_URL)} />
       <header className={styles.intro}>
         <Breadcrumbs
           items={[

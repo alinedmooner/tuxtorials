@@ -6,6 +6,7 @@
 import { Logo } from '@tuxtorials/ui';
 import Link from 'next/link';
 
+import { SearchDialog } from './search/search-dialog';
 import styles from './site-header.module.css';
 import { ThemeToggle } from './theme-toggle';
 
@@ -35,6 +36,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
+        <SearchDialog />
         <ThemeToggle />
       </div>
     </header>
