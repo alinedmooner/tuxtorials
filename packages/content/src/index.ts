@@ -39,3 +39,12 @@ export {
   type SnapshotLesson,
   type SnapshotModule,
 } from './snapshot.ts';
+export {
+  gradeQuiz,
+  publicQuiz,
+  quizQuestionSchema,
+  quizSchema,
+  type PublicQuiz,
+  type Quiz,
+  type QuizGrade,
+} from './quiz.ts';
