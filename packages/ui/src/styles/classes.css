@@ -1401,3 +1401,30 @@ dialog.al-dialog::backdrop {
   background: none;
   border: 0;
 }
+
+/*
+ * tuxtorials addition: the loader is a prompt whose cursor blinks (the
+ * Alined Labs three-dot loader is that brand's mark). Under reduced motion
+ * the cursor fades slowly instead of blinking.
+ */
+.al-loader__cursor {
+  animation: al-cursor-blink 1s steps(1, end) infinite;
+}
+
+@keyframes al-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-loader__cursor {
+    animation: al-cursor-fade 2s ease-in-out infinite;
+  }
+
+  @keyframes al-cursor-fade {
+    50% {
+      opacity: 0.4;
+    }
+  }
+}
