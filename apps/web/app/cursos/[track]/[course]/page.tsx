@@ -13,6 +13,7 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/course/breadcrumbs';
 import { JsonLd } from '@/components/json-ld';
 import { CourseOutline } from '@/components/course/course-outline';
+import { EnrollButton } from '@/components/learning/enroll-button';
 import { getCatalog } from '@/lib/content/catalog';
 import { courseHref, lessonHref, LEVEL_LABELS, trackHref } from '@/lib/content/format';
 import { courseJsonLd } from '@/lib/seo/json-ld';
@@ -84,11 +85,14 @@ export default async function CoursePage({ params }: { params: Params }) {
           {LEVEL_LABELS[course.level]} · {course.languageVersion} · {lessons.length} lecciones ·{' '}
           {minutes} min
         </p>
-        {first ? (
-          <Link href={lessonHref(first.key)} className="al-btn al-btn--primary al-btn--lg">
-            <span className="al-btn__label">Empezar el curso</span>
-          </Link>
-        ) : null}
+        <div className="al-cluster">
+          {first ? (
+            <Link href={lessonHref(first.key)} className="al-btn al-btn--primary al-btn--lg">
+              <span className="al-btn__label">Empezar el curso</span>
+            </Link>
+          ) : null}
+          <EnrollButton courseKey={course.key} courseHref={courseHref(course.key)} />
+        </div>
       </header>
       {course.prerequisites.length > 0 ? (
         <Card padding="sm" className={styles.prerequisites} title="Antes de empezar">
