@@ -42,6 +42,8 @@ jobs:
       # Test-only secret; real secrets never live in the repository.
       BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
       BETTER_AUTH_URL: http://localhost:3000
+      # Java, Rust, Go and Linux exercises run in Docker on the runner.
+      SANDBOX_ENABLED: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
