@@ -376,6 +376,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@tuxtorials/analytics':
+        specifier: workspace:*
+        version: link:../../packages/analytics
       '@tuxtorials/auth':
         specifier: workspace:*
         version: link:../../packages/auth
@@ -388,6 +391,9 @@ importers:
       '@tuxtorials/editor':
         specifier: workspace:*
         version: link:../../packages/editor
+      '@tuxtorials/email':
+        specifier: workspace:*
+        version: link:../../packages/email
       '@tuxtorials/env':
         specifier: workspace:*
         version: link:../../packages/env

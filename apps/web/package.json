@@ -15,10 +15,12 @@
     "content:sync": "node --env-file-if-exists=../../.env scripts/sync-content.ts"
   },
   "dependencies": {
+    "@tuxtorials/analytics": "workspace:*",
     "@tuxtorials/auth": "workspace:*",
     "@tuxtorials/content": "workspace:*",
     "@tuxtorials/db": "workspace:*",
     "@tuxtorials/editor": "workspace:*",
+    "@tuxtorials/email": "workspace:*",
     "@tuxtorials/env": "workspace:*",
     "@tuxtorials/result": "workspace:*",
     "@tuxtorials/runner": "workspace:*",

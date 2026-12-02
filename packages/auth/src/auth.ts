@@ -22,6 +22,8 @@ export interface AuthOptions {
   baseURL: string;
   /** GitHub OAuth credentials, or `null` to disable GitHub sign-in. */
   github: { clientId: string; clientSecret: string } | null;
+  /** Called after an account is created (welcome email, analytics). */
+  onUserCreated?: (user: { id: string; email: string; name: string }) => Promise<void>;
 }
 
 /** Minimum password length (NIST SP 800-63B recommends 8 or more). */
@@ -33,7 +35,7 @@ export const MIN_PASSWORD_LENGTH = 10;
  * @param options - See {@link AuthOptions}.
  * @returns The auth server (API, handler and options).
  */
-export function createAuth({ db, secret, baseURL, github }: AuthOptions) {
+export function createAuth({ db, secret, baseURL, github, onUserCreated }: AuthOptions) {
   return betterAuth({
     appName: 'tuxtorials',
     secret,
@@ -66,6 +68,15 @@ export function createAuth({ db, secret, baseURL, github }: AuthOptions) {
       cookieCache: { enabled: true, maxAge: 5 * 60 },
     },
     rateLimit: { enabled: true, window: 60, max: 100 },
+    databaseHooks: {
+      user: {
+        create: {
+          after: async (user) => {
+            await onUserCreated?.({ id: user.id, email: user.email, name: user.name });
+          },
+        },
+      },
+    },
     plugins: [
       admin({ ac, roles, defaultRole: 'student', adminRoles: ['admin'] }),
       // Must stay last: it forwards Set-Cookie from server actions to Next.

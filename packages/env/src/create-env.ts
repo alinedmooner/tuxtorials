@@ -29,6 +29,12 @@ const server = {
   GITHUB_CLIENT_ID: z.string().min(1).optional(),
   GITHUB_CLIENT_SECRET: z.string().min(1).optional(),
   SANDBOX_ENABLED: flag,
+  /** Resend API key; without it emails are logged to the console. */
+  RESEND_API_KEY: z.string().min(1).optional(),
+  EMAIL_FROM: z.string().min(3).default('tuxtorials <hola@tuxtorials.dev>'),
+  /** PostHog project key; without it analytics are off. */
+  POSTHOG_KEY: z.string().min(1).optional(),
+  POSTHOG_HOST: z.url().default('https://eu.i.posthog.com'),
 };
 
 /** Variables safe to ship to the browser. They must start with `NEXT_PUBLIC_`. */
