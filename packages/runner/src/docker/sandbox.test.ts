@@ -64,7 +64,7 @@ describe('sandbox runners', () => {
     expect(SANDBOX_LIMITS).toMatchObject({
       network: false,
       readOnlyRoot: true,
-      memoryMb: 256,
+      memoryMb: 512,
       pids: 128,
     });
   });

@@ -91,17 +91,18 @@ describe.runIf(dockerAvailable())('sandbox with real Docker', () => {
     expect(result).toEqual({ ok: false, error: { kind: 'timeout', limitMs: 3000 } });
   }, 60_000);
 
-  it('contains fork bombs with the process limit', async () => {
-    const result = await runners.get('linux')!.execute({
-      files: [
-        {
-          name: 'script.sh',
-          content: 'for i in $(seq 1 500); do sleep 5 & done 2>/dev/null; echo vivo',
-        },
-      ],
+  it('contains a fork bomb and keeps serving the next run', async () => {
+    const linux = runners.get('linux')!;
+    const bomb = await linux.execute({
+      files: [{ name: 'script.sh', content: 'bomba() { bomba | bomba & }; bomba' }],
+      timeoutMs: 5000,
+    });
+    const after = await linux.execute({
+      files: [{ name: 'script.sh', content: 'echo vivo' }],
       timeoutMs: 20_000,
     });
 
-    expect(result.ok && result.value.stdout).toContain('vivo');
+    expect(bomb.ok || bomb.error.kind === 'timeout').toBe(true);
+    expect(after.ok && after.value.stdout).toBe('vivo\n');
   }, 60_000);
 });
