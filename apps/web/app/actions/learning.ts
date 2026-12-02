@@ -6,12 +6,16 @@
  *
  * @packageDocumentation
  */
+import { gradeQuiz, type QuizGrade } from '@tuxtorials/content';
+import { runExercise, withRateLimit, type ExerciseResult, type RunError } from '@tuxtorials/runner';
 import * as z from 'zod';
 
 import { createAction } from '@/lib/actions';
 import { getCatalog } from '@/lib/content/catalog';
 import { summariseCourse } from '@/lib/learning/progress';
 import { learning } from '@/lib/learning/service';
+import { serverRegistry } from '@/lib/runner/server-registry';
+import { services } from '@/lib/services';
 
 /** A course key as `track/course`. */
 const courseKey = z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/);
@@ -75,5 +79,80 @@ export const completeLessonAction = createAction({
       await events.publish('course.completed', { userId: user.id, courseKey: lesson.courseKey });
     }
     return summary;
+  },
+});
+
+/**
+ * Marks a lesson completed and publishes the events (shared by the graders).
+ *
+ * @param userId - Learner.
+ * @param key - Lesson key.
+ * @param code - Code that passed, if any.
+ */
+async function completeAndPublish(userId: string, key: string, code?: string): Promise<void> {
+  const lesson = getCatalog().lessons.get(key);
+  if (!lesson) return;
+  const { enrollments, progress, events } = learning();
+  await enrollments.enroll(userId, lesson.courseKey);
+  await progress.complete(userId, key, code);
+  await events.publish('lesson.completed', { userId, lessonKey: key, courseKey: lesson.courseKey });
+  const summary = summariseCourse(
+    getCatalog(),
+    lesson.courseKey,
+    await progress.completedLessonKeys(userId, lesson.courseKey),
+  );
+  if (summary?.next === null)
+    await events.publish('course.completed', { userId, courseKey: lesson.courseKey });
+}
+
+/** Grades a quiz on the server, records the attempt and completes the lesson when passed. */
+export const gradeQuizAction = createAction({
+  input: z.object({ lessonKey, answers: z.array(z.number().int().min(0)).max(100) }),
+  handler: async ({ input, user }): Promise<QuizGrade> => {
+    const lesson = getCatalog().lessons.get(input.lessonKey);
+    if (!lesson?.quiz) throw new Error(`No quiz in ${input.lessonKey}`);
+    const grade = gradeQuiz(lesson.quiz, input.answers);
+    await learning().submissions.record({
+      userId: user.id,
+      lessonKey: input.lessonKey,
+      runtime: 'quiz',
+      code: JSON.stringify(input.answers),
+      passed: grade.passed,
+      result: grade,
+    });
+    if (grade.passed) await completeAndPublish(user.id, input.lessonKey);
+    return grade;
+  },
+});
+
+/**
+ * Grades a sandbox exercise on the server with every test, hidden ones
+ * included, records the submission and completes the lesson when it passes.
+ */
+export const submitExerciseAction = createAction({
+  input: z.object({ lessonKey, code: z.string().max(200_000) }),
+  handler: async ({
+    input,
+    user,
+  }): Promise<{ ok: true; value: ExerciseResult } | { ok: false; error: RunError }> => {
+    const lesson = getCatalog().lessons.get(input.lessonKey);
+    if (!lesson?.exercise || !lesson.runtime) throw new Error(`No exercise in ${input.lessonKey}`);
+    const runner = serverRegistry().resolve(lesson.runtime);
+    if (!runner.ok) return runner;
+    const result = await runExercise(withRateLimit(runner.value, services().runLimiter, user.id), {
+      files: [{ name: lesson.exercise.filename ?? 'main', content: input.code }],
+      tests: lesson.exercise.tests,
+    });
+    if (!result.ok) return result;
+    await learning().submissions.record({
+      userId: user.id,
+      lessonKey: input.lessonKey,
+      runtime: lesson.runtime,
+      code: input.code,
+      passed: result.value.passed,
+      result: result.value,
+    });
+    if (result.value.passed) await completeAndPublish(user.id, input.lessonKey, input.code);
+    return result;
   },
 });

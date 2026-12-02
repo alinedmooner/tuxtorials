@@ -41,8 +41,11 @@ exercise:
     }
   tests:
     - name: Filtra los pares
+      contains: 2 4 6
+    - name: La salida es exactamente la lista de pares
       stdout: |
         [2 4 6]
+      hidden: true
 ---
 
 Un **slice** es una vista dinámica sobre un array:

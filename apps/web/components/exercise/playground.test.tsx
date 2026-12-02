@@ -8,7 +8,7 @@ import { RunnerRegistry, type Runner } from '@tuxtorials/runner';
 import { fakeRunner } from '@tuxtorials/runner/testing';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Playground, type PlaygroundProps } from './playground';
 
@@ -106,6 +106,24 @@ describe('Playground', () => {
     expect(
       screen.getByRole('textbox', { name: 'Código del ejercicio (Python)' }),
     ).toHaveTextContent('print("hola")');
+  });
+
+  it('grades on the server when a grader is given', async () => {
+    const grade = vi.fn<NonNullable<PlaygroundProps['grade']>>(async () =>
+      ok({
+        ...output('Hola, mundo\n'),
+        passed: true,
+        tests: [{ name: 'Oculto', passed: true, hidden: true }],
+      }),
+    );
+    const runner = fakeRunner('pyodide');
+    const user = setup(runner, { grade });
+
+    await user.click(screen.getByRole('button', { name: 'Comprobar' }));
+
+    expect(grade).toHaveBeenCalledWith('print("hola")');
+    expect(runner.calls).toHaveLength(0);
+    expect(await screen.findByText('1 de 1 tests superados.')).toBeInTheDocument();
   });
 
   it('says when a runtime cannot run here yet', () => {

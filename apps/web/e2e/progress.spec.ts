@@ -4,23 +4,9 @@
  *
  * @packageDocumentation
  */
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-/**
- * Creates a fresh account and leaves the browser signed in.
- *
- * @param page - Current page.
- */
-async function signUp(page: Page) {
-  await page.goto('/registro');
-  await page.getByLabel('Nombre').fill('Ada');
-  await page
-    .getByLabel('Correo')
-    .fill(`progreso-${Date.now()}-${Math.round(Math.random() * 1e6)}@tux.test`);
-  await page.getByLabel('Contraseña').fill('una-clave-larga');
-  await page.getByRole('button', { name: 'Crear cuenta' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hola, Ada.');
-}
+import { signUp } from './helpers';
 
 test.describe('progress', () => {
   test('the dashboard asks anonymous visitors to sign in first', async ({ page }) => {

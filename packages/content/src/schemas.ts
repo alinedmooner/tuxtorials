@@ -8,6 +8,8 @@
  */
 import * as z from 'zod';
 
+import { quizSchema } from './quiz.ts';
+
 /** Execution environments a lesson can declare. */
 export const RUNTIMES = [
   'browser-ts',
@@ -74,10 +76,14 @@ export const lessonFrontmatterSchema = z
     /** Language version the lesson was written for, e.g. `Python 3.14`. */
     languageVersion: z.string().optional(),
     exercise: exerciseSchema.optional(),
+    quiz: quizSchema.optional(),
     /** Last review date (ISO `YYYY-MM-DD`). */
     updatedAt: z.iso.date(),
   })
   .superRefine((lesson, context) => {
+    if (lesson.type === 'quiz' && !lesson.quiz) {
+      context.addIssue({ code: 'custom', path: ['quiz'], message: 'quiz lessons need questions' });
+    }
     if (lesson.type !== 'ejercicio') return;
     if (!lesson.runtime) {
       context.addIssue({ code: 'custom', path: ['runtime'], message: 'exercises need a runtime' });

@@ -6,6 +6,8 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 
+import { signUp } from './helpers';
+
 /** The Go exercise used by the checks. */
 const LESSON = '/cursos/go/fundamentos/introduccion/slices';
 
@@ -36,14 +38,7 @@ test.describe('sandbox', () => {
 
   test('a learner runs and passes a Go exercise in the sandbox', async ({ page }) => {
     test.setTimeout(120_000);
-    await page.goto('/registro');
-    await page.getByLabel('Nombre').fill('Rob');
-    await page
-      .getByLabel('Correo')
-      .fill(`go-${Date.now()}-${Math.round(Math.random() * 1e6)}@tux.test`);
-    await page.getByLabel('Contraseña').fill('una-clave-larga');
-    await page.getByRole('button', { name: 'Crear cuenta' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hola, Rob.');
+    await signUp(page, 'Rob');
 
     await page.goto(LESSON);
     await typeCode(
@@ -70,7 +65,7 @@ test.describe('sandbox', () => {
     );
     await page.getByRole('button', { name: 'Comprobar' }).click();
 
-    await expect(page.getByText('1 de 1 tests superados.')).toBeVisible({ timeout: 90_000 });
+    await expect(page.getByText('2 de 2 tests superados.')).toBeVisible({ timeout: 90_000 });
     await expect(page.getByText('Lección completada')).toBeVisible();
   });
 });
