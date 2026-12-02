@@ -7,7 +7,8 @@
  */
 import { getSession } from '@/lib/auth/server';
 import { handleRun } from '@/lib/runner/handle-run';
-import { runLimiter, serverRegistry } from '@/lib/runner/server-registry';
+import { serverRegistry } from '@/lib/runner/server-registry';
+import { services } from '@/lib/services';
 
 /**
  * Handles an execution request.
@@ -16,5 +17,9 @@ import { runLimiter, serverRegistry } from '@/lib/runner/server-registry';
  * @returns The run result.
  */
 export function POST(request: Request) {
-  return handleRun(request, { getSession, registry: serverRegistry(), limiter: runLimiter });
+  return handleRun(request, {
+    getSession,
+    registry: serverRegistry(),
+    limiter: services().runLimiter,
+  });
 }

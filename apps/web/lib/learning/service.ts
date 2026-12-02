@@ -6,11 +6,20 @@
  */
 import 'server-only';
 
-import { EnrollmentRepository, ProgressRepository, SubmissionRepository } from '@tuxtorials/db';
+import {
+  EnrollmentRepository,
+  ProgressRepository,
+  schema,
+  SubmissionRepository,
+} from '@tuxtorials/db';
+import { publicEnv } from '@tuxtorials/env/public';
+import { eq } from 'drizzle-orm';
 
 import { getCatalog } from '@/lib/content/catalog';
 import { getDatabase } from '@/lib/db';
 import { createEventBus, type EventBus } from '@/lib/events/bus';
+import { registerSubscribers } from '@/lib/events/subscribers';
+import { services as adapters } from '@/lib/services';
 
 import { summariseCourse, type CourseSummary } from './progress';
 
@@ -38,6 +47,24 @@ export function learning() {
       submissions: new SubmissionRepository(db),
       events: createEventBus(),
     };
+    const { email, analytics } = adapters();
+    registerSubscribers(services.events, {
+      email,
+      analytics,
+      appUrl: publicEnv.NEXT_PUBLIC_APP_URL,
+      findUser: async (id) => {
+        const [user] = await db
+          .select({ id: schema.user.id, name: schema.user.name, email: schema.user.email })
+          .from(schema.user)
+          .where(eq(schema.user.id, id))
+          .limit(1);
+        return user ?? null;
+      },
+      courseTitle: (key) => getCatalog().courses.get(key)?.title ?? key,
+      // Certificates come in a later step; until then the course page is the proof.
+      certificateUrl: async (_userId, courseKey) =>
+        `${publicEnv.NEXT_PUBLIC_APP_URL}/cursos/${courseKey}`,
+    });
   }
   return services;
 }

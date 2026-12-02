@@ -8,13 +8,7 @@
 import 'server-only';
 
 import { env } from '@tuxtorials/env';
-import {
-  MemoryCache,
-  MemoryRateLimiter,
-  RunnerRegistry,
-  withCache,
-  withTimeout,
-} from '@tuxtorials/runner';
+import { MemoryCache, RunnerRegistry, withCache, withTimeout } from '@tuxtorials/runner';
 import { createSandboxRunners, DockerCliEngine } from '@tuxtorials/runner/docker';
 
 /** Hard limit of a sandbox run, compilation included. */
@@ -39,6 +33,3 @@ export function serverRegistry(): RunnerRegistry {
   }
   return registry;
 }
-
-/** Ten runs per minute per learner and runtime. */
-export const runLimiter = new MemoryRateLimiter({ limit: 10, windowMs: 60_000 });

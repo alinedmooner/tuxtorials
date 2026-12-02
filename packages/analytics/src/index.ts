@@ -28,8 +28,12 @@ export interface Analytics {
 
 /** Null Object: records nothing. */
 export class NoopAnalytics implements Analytics {
-  /** Ignores the event. */
-  async track(): Promise<void> {}
+  /**
+   * Ignores the event.
+   *
+   * @param _event - The event, discarded.
+   */
+  async track(_event: AnalyticsEvent): Promise<void> {}
 }
 
 /** Test adapter: keeps events in memory. */

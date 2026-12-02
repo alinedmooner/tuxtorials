@@ -25,6 +25,7 @@
     "@tuxtorials/result": "workspace:*",
     "@tuxtorials/runner": "workspace:*",
     "@tuxtorials/ui": "workspace:*",
+    "drizzle-orm": "catalog:",
     "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",
     "next": "catalog:",
