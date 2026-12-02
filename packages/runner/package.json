@@ -7,7 +7,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./testing": "./src/testing.ts",
-    "./browser": "./src/browser/index.ts"
+    "./browser": "./src/browser/index.ts",
+    "./docker": "./src/docker/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -20,6 +21,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@tuxtorials/content": "workspace:*",
     "@tuxtorials/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",

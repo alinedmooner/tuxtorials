@@ -9,5 +9,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    // Docker tests pull images and compile; give them room.
+    testTimeout: 120_000,
   },
 });
