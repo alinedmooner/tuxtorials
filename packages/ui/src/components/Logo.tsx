@@ -1,6 +1,7 @@
 /**
- * Brand components: the mark (three dots on a 45° diagonal) and the
- * tuxtorials lockup (mark + live wordmark).
+ * Brand components: the tuxtorials mark (a penguin with a prompt for a
+ * beak) and the lockup (mark + live wordmark). tuxtorials uses the Alined
+ * Labs design system but has its own mark.
  *
  * @packageDocumentation
  */
@@ -8,44 +9,49 @@ import type { CSSProperties, HTMLAttributes, SVGAttributes } from 'react';
 
 import { cx } from '../lib/cx.ts';
 
+/** Body of the mark: the penguin with its belly and eye cut out (even-odd). */
+export const MARK_BODY_PATH =
+  'M1.75 0.5a1.25 1.6 0 1 0 0.0001 0Z M1.95 1.6a0.75 0.9 0 1 0 0.0001 0Z M2.2 1.08a0.17 0.17 0 1 0 0.0001 0Z';
+/** Beak of the mark: a prompt chevron, the terminal's `>`. */
+export const MARK_PROMPT_PATH = 'M3.12 1.12 3.56 1.45 3.12 1.78';
+
 /** Props of {@link LogoMark}. */
 export interface LogoMarkProps extends SVGAttributes<SVGSVGElement> {
-  /** Size in px of the frame (or of the dots when `frame` is false). */
+  /** Size in px of the 4×4 frame. */
   size?: number;
-  /** Keep the half-dot clear space around the mark (4×4 frame). */
-  frame?: boolean;
   /** Fill colour; follows the text colour by default. */
   color?: string;
 }
 
 /**
- * The mark: three equal dots, each centre one diameter from the next.
- * Inline SVG, so it is exact at any size. Decorative by default.
+ * The tuxtorials mark: an abstract penguin (tux) whose beak is a prompt
+ * chevron. It reads as "a learner at the terminal". Flat, monochrome and
+ * drawn in `currentColor`, so it follows the theme; exact at 16px.
  *
  * @param props - See {@link LogoMarkProps}.
  * @returns The mark as an SVG.
  */
-export function LogoMark({
-  size = 32,
-  frame = true,
-  color = 'currentColor',
-  className,
-  ...rest
-}: LogoMarkProps) {
-  const offset = frame ? 1 : 0.5;
+export function LogoMark({ size = 32, color = 'currentColor', className, ...rest }: LogoMarkProps) {
   return (
     <svg
       className={cx('al-logo__mark', className)}
       width={size}
       height={size}
-      viewBox={frame ? '0 0 4 4' : '0 0 3 3'}
+      viewBox="0 0 4 4"
       aria-hidden="true"
       focusable="false"
       {...rest}
     >
-      <circle cx={offset} cy={offset + 2} r=".5" fill={color} />
-      <circle cx={offset + 1} cy={offset + 1} r=".5" fill={color} />
-      <circle cx={offset + 2} cy={offset} r=".5" fill={color} />
+      <path data-part="body" d={MARK_BODY_PATH} fill={color} fillRule="evenodd" />
+      <path
+        data-part="prompt"
+        d={MARK_PROMPT_PATH}
+        fill="none"
+        stroke={color}
+        strokeWidth={0.24}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

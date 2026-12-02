@@ -1,19 +1,13 @@
 /**
- * Loader: the only loading indicator of the system. It is the mark itself,
- * its three dots lighting in sequence from bottom-left to top-right.
+ * Loader: the only loading indicator. A terminal prompt (`>_`) whose cursor
+ * blinks: the same chevron as the mark's beak, so loading states carry the
+ * brand.
  *
  * @packageDocumentation
  */
 import type { SVGAttributes } from 'react';
 
 import { cx } from '../lib/cx.ts';
-
-/** Animation delay of each dot, following the mark's diagonal. */
-const DOTS = [
-  { cx: 1, cy: 3, delay: '0s' },
-  { cx: 2, cy: 2, delay: '.15s' },
-  { cx: 3, cy: 1, delay: '.3s' },
-] as const;
 
 /** Props of {@link Loader}. */
 export interface LoaderProps extends SVGAttributes<SVGSVGElement> {
@@ -40,17 +34,24 @@ export function Loader({ size = 16, label = 'Cargando', className, ...rest }: Lo
       viewBox="0 0 4 4"
       {...rest}
     >
-      {DOTS.map((dot) => (
-        <circle
-          key={dot.delay}
-          className="al-loader__dot"
-          cx={dot.cx}
-          cy={dot.cy}
-          r=".5"
-          fill="currentColor"
-          style={{ animationDelay: dot.delay }}
-        />
-      ))}
+      <path
+        className="al-loader__prompt"
+        d="M0.7 1.1 1.6 2 0.7 2.9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={0.42}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect
+        className="al-loader__cursor"
+        x="2"
+        y="2.55"
+        width="1.4"
+        height="0.42"
+        rx="0.21"
+        fill="currentColor"
+      />
     </svg>
   );
 }

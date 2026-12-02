@@ -15,16 +15,12 @@ describe('Loader', () => {
     expect(screen.getByRole('status', { name: 'Cargando' })).toHaveClass('al-loader');
   });
 
-  it('draws the three dots of the mark in sequence', () => {
+  it('draws a prompt with a blinking cursor', () => {
     const { container } = render(<Loader label="Ejecutando" size={24} />);
-    const dots = container.querySelectorAll('.al-loader__dot');
 
-    expect(dots).toHaveLength(3);
-    expect([...dots].map((dot) => (dot as SVGElement).style.animationDelay)).toEqual([
-      '0s',
-      '0.15s',
-      '0.3s',
-    ]);
+    expect(container.querySelector('.al-loader__prompt')).toBeInTheDocument();
+    expect(container.querySelector('.al-loader__cursor')).toBeInTheDocument();
+    expect(container.querySelectorAll('.al-loader__dot')).toHaveLength(0);
     expect(screen.getByRole('status', { name: 'Ejecutando' })).toHaveAttribute('width', '24');
   });
 });

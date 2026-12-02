@@ -9,27 +9,20 @@ import { describe, expect, it } from 'vitest';
 import { Logo, LogoMark } from './Logo.tsx';
 
 describe('LogoMark', () => {
-  it('draws three dots on the rising diagonal inside a 4x4 frame', () => {
+  it('draws the tuxtorials mark: a penguin whose beak is a prompt chevron', () => {
     const { container } = render(<LogoMark size={48} />);
     const svg = container.querySelector('svg')!;
-    const centres = [...svg.querySelectorAll('circle')].map((c) => [
-      c.getAttribute('cx'),
-      c.getAttribute('cy'),
-    ]);
 
     expect(svg).toHaveAttribute('viewBox', '0 0 4 4');
     expect(svg).toHaveAttribute('aria-hidden', 'true');
-    expect(centres).toEqual([
-      ['1', '3'],
-      ['2', '2'],
-      ['3', '1'],
-    ]);
+    expect(svg.querySelector('[data-part="body"]')).toHaveAttribute('fill-rule', 'evenodd');
+    expect(svg.querySelector('[data-part="prompt"]')).toHaveAttribute('stroke', 'currentColor');
   });
 
-  it('drops the clear-space frame when asked', () => {
-    const { container } = render(<LogoMark frame={false} />);
+  it('is not the Alined Labs mark (three dots on a diagonal)', () => {
+    const { container } = render(<LogoMark />);
 
-    expect(container.querySelector('svg')).toHaveAttribute('viewBox', '0 0 3 3');
+    expect(container.querySelectorAll('circle')).toHaveLength(0);
   });
 });
 

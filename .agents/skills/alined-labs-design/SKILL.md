@@ -20,4 +20,6 @@ Adaptations for tuxtorials:
 
 - Icons come from `lucide-react` (same Lucide set, 1.5px stroke) instead of the CDN script, so they render on the server and respect the CSP.
 - Interface copy is in Spanish (and English through i18n). The voice rules still apply: sentence case, full stops, no exclamation marks, no emoji, no superlatives, `·` as separator.
-- The product name is written lowercase, `tuxtorials`, next to the `LogoMark`.
+- **tuxtorials has its own mark.** Never use the Alined Labs mark (three dots on a diagonal) or its lockup files. The tuxtorials mark is an abstract penguin (tux) whose beak is a prompt chevron `>`; it lives in `packages/ui/src/components/Logo.tsx` (`LogoMark`) and `packages/ui/assets/logo/`. Same rules as the system's mark: flat, monochrome, `currentColor`, 4×4 frame, never rotated, outlined or tinted.
+- The loader is a prompt `>_` with a blinking cursor (the same chevron), not the three-dot sequence.
+- The product name is written lowercase, `tuxtorials` (`tux` 900 + `torials` 700), next to the `LogoMark`.
