@@ -34,8 +34,8 @@ test.describe('courses', () => {
 
     await expect(page.locator('pre.shiki').first()).toBeVisible();
     await expect(page.getByRole('link', { name: /Anterior.*Variables y tipos/ })).toBeVisible();
-    await page.getByRole('link', { name: /Siguiente.*Listas/ }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Listas');
+    await page.getByRole('link', { name: /Siguiente.*Repaso de la introducción/ }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Repaso de la introducción');
   });
 
   test('a lesson code block can be copied', async ({ page, context, browserName }) => {

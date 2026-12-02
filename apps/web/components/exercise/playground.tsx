@@ -34,6 +34,8 @@ export interface PlaygroundProps {
   resolveRunner?: (runtime: Runtime) => Result<Runner, RunError>;
   /** Called with the code when every test passes. */
   onPassed?: (code: string) => void;
+  /** Grades on the server (hidden tests); replaces local checking when set. */
+  grade?: (code: string) => Promise<Result<ExerciseResult, RunError>>;
 }
 
 /** What the output panel shows. */
@@ -53,6 +55,7 @@ export function Playground({
   exercise,
   resolveRunner = resolveBrowserRunner,
   onPassed,
+  grade,
 }: PlaygroundProps) {
   const editor = useRef<CodeEditorHandle>(null);
   const stored = useStoredCode(lessonKey, exercise.starter);
@@ -77,13 +80,17 @@ export function Playground({
     setRunning(mode);
     setOutcome(null);
     const code = editor.current?.getValue() ?? '';
-    const result = await runExercise(runner.value, {
-      files: [{ name: exercise.filename ?? DEFAULT_FILENAMES[runtime], content: code }],
-      tests: mode === 'check' ? tests : [],
-      signal: controller.current.signal,
-    });
+    const result =
+      mode === 'check' && grade
+        ? await grade(code)
+        : await runExercise(runner.value, {
+            files: [{ name: exercise.filename ?? DEFAULT_FILENAMES[runtime], content: code }],
+            tests: mode === 'check' ? tests : [],
+            signal: controller.current.signal,
+          });
     setRunning(null);
-    if (result.ok && mode === 'check' && result.value.passed && tests.length > 0) onPassed?.(code);
+    if (result.ok && mode === 'check' && result.value.passed && (tests.length > 0 || grade))
+      onPassed?.(code);
     setOutcome(
       result.ok
         ? { kind: 'result', mode, value: result.value }
@@ -104,7 +111,7 @@ export function Playground({
     outcome?.kind === 'result' &&
     outcome.mode === 'check' &&
     outcome.value.passed &&
-    tests.length > 0;
+    outcome.value.tests.length > 0;
 
   return (
     <section className={styles.playground} aria-label="Ejercicio interactivo">

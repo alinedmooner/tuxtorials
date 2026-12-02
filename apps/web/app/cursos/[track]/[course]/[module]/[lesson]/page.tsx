@@ -5,7 +5,7 @@
  *
  * @packageDocumentation
  */
-import { lessonNeighbours } from '@tuxtorials/content';
+import { lessonNeighbours, publicQuiz } from '@tuxtorials/content';
 import { publicEnv } from '@tuxtorials/env/public';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -15,6 +15,7 @@ import { CourseOutline } from '@/components/course/course-outline';
 import { LessonPager } from '@/components/course/lesson-pager';
 import { Toc } from '@/components/course/toc';
 import { Exercise } from '@/components/exercise/exercise';
+import { Quiz } from '@/components/quiz/quiz';
 import { LessonCompletion } from '@/components/learning/lesson-completion';
 import { JsonLd } from '@/components/json-ld';
 import { getCatalog, getLessonDocument } from '@/lib/content/catalog';
@@ -122,11 +123,12 @@ export default async function LessonPage({ params }: { params: Params }) {
             }}
           />
         ) : null}
+        {lesson.quiz ? <Quiz lessonKey={lesson.key} quiz={publicQuiz(lesson.quiz)} /> : null}
         <div style={{ marginTop: 'var(--space-8)' }}>
           <LessonCompletion
             lessonKey={lesson.key}
             courseKey={course.key}
-            manual={!lesson.exercise}
+            manual={!lesson.exercise && !lesson.quiz}
           />
         </div>
         <LessonPager previous={previous} next={next} />

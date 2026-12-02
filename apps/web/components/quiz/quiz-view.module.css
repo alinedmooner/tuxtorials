@@ -1,0 +1,36 @@
+/* Quiz: one hairline group per question, feedback under each. */
+.quiz {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: start;
+  margin-block: var(--space-8);
+}
+
+.question {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  margin: 0;
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+}
+
+.question legend {
+  padding-inline: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+.feedback {
+  font: var(--type-small);
+  color: var(--text-secondary);
+}
+
+.passed {
+  font-weight: var(--weight-medium);
+  color: var(--success-fg);
+}
+
+.failed {
+  font-weight: var(--weight-medium);
+}
