@@ -15,3 +15,10 @@ export type {
   SourceFile,
   TestResult,
 } from './types.ts';
+export {
+  MemoryRateLimiter,
+  withRateLimit,
+  type RateLimitDecision,
+  type RateLimiter,
+} from './rate-limit.ts';
+export { RemoteRunner } from './remote.ts';
