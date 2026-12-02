@@ -1,0 +1,4 @@
+{
+  "extends": "@tuxtorials/tsconfig/library.json",
+  "include": ["src", "vitest.config.ts"]
+}

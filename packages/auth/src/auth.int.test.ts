@@ -92,6 +92,24 @@ describe('createAuth', () => {
     expect(updated?.user.role).toBe('instructor');
   });
 
+  it('calls the user-created hook once per new account', async () => {
+    const created: string[] = [];
+    const hooked = createAuth({
+      db: database.db,
+      secret: 'x'.repeat(32),
+      baseURL: 'http://localhost:3000',
+      github: null,
+      onUserCreated: async (user) => {
+        created.push(user.email);
+      },
+    });
+    await hooked.api.signUpEmail({
+      body: { email: 'nuevo@tux.test', password: 'una-clave-larga', name: 'N' },
+    });
+
+    expect(created).toEqual(['nuevo@tux.test']);
+  });
+
   it('offers GitHub only when it is configured', () => {
     const withGithub = createAuth({
       db: database.db,

@@ -20,3 +20,4 @@ export {
   type IndexSnapshot,
   type SyncReport,
 } from './repositories/content-index.ts';
+export { PostgresRateLimiter, type PostgresRateLimiterOptions } from './repositories/rate-limit.ts';

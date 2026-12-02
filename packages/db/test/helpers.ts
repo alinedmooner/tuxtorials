@@ -26,7 +26,7 @@ export function connect(): Database {
  */
 export async function truncateAll(database: Database): Promise<void> {
   await database.db.execute(sql`
-    TRUNCATE "user", course, module, lesson, enrollment, lesson_progress, exercise_submission, course_prerequisite
+    TRUNCATE "user", course, module, lesson, enrollment, lesson_progress, exercise_submission, course_prerequisite, rate_limit
     RESTART IDENTITY CASCADE
   `);
 }

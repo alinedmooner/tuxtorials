@@ -13,6 +13,9 @@ import { redirect } from 'next/navigation';
 import { cache } from 'react';
 
 import { getDatabase } from '@/lib/db';
+import { services } from '@/lib/services';
+import { welcomeEmail } from '@tuxtorials/email';
+import { publicEnv } from '@tuxtorials/env/public';
 
 /** Lazily created auth server. */
 let instance: Auth | undefined;
@@ -28,6 +31,14 @@ export function getAuth(): Auth {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     github: env.githubOAuth,
+    onUserCreated: async (user) => {
+      const { email, analytics } = services();
+      await email.send({
+        to: user.email,
+        ...welcomeEmail({ name: user.name, appUrl: publicEnv.NEXT_PUBLIC_APP_URL }),
+      });
+      await analytics.track({ name: 'user.signed_up', distinctId: user.id });
+    },
   });
   return instance;
 }

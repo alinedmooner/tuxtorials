@@ -61,6 +61,15 @@ describe('createAppEnv', () => {
     );
   });
 
+  it('leaves email and analytics optional, with sensible defaults', () => {
+    const env = createAppEnv(valid);
+
+    expect(env.RESEND_API_KEY).toBeUndefined();
+    expect(env.EMAIL_FROM).toBe('tuxtorials <hola@tuxtorials.dev>');
+    expect(env.POSTHOG_KEY).toBeUndefined();
+    expect(env.POSTHOG_HOST).toBe('https://eu.i.posthog.com');
+  });
+
   it('skips validation when asked to, for tooling that runs without secrets', () => {
     expect(() => createAppEnv({}, { skipValidation: true })).not.toThrow();
   });

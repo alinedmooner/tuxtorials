@@ -7,6 +7,7 @@ import { sql } from 'drizzle-orm';
 import {
   boolean,
   index,
+  integer,
   jsonb,
   pgEnum,
   pgTable,
@@ -93,3 +94,10 @@ export const exerciseSubmission = pgTable(
     index('exercise_submission_user_lesson_idx').on(table.userId, table.lessonId, table.createdAt),
   ],
 );
+
+/** Fixed-window counters of the rate limiter, shared by every server instance. */
+export const rateLimit = pgTable('rate_limit', {
+  key: text('key').primaryKey(),
+  windowStart: timestamp('window_start', { withTimezone: true }).notNull(),
+  count: integer('count').notNull(),
+});
