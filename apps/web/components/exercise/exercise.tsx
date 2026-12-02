@@ -5,8 +5,11 @@
  *
  * @packageDocumentation
  */
+import { authClient } from '@tuxtorials/auth/client';
 import { Loader } from '@tuxtorials/ui';
 import dynamic from 'next/dynamic';
+
+import { completeLessonAction } from '@/app/actions/learning';
 
 import type { PlaygroundProps } from './playground';
 
@@ -23,9 +26,25 @@ const LazyPlayground = dynamic(() => import('./playground').then((module) => mod
 /**
  * Exercise block of a lesson.
  *
+ * Signed-in learners complete the lesson when every test passes.
+ *
  * @param props - See {@link PlaygroundProps}.
  * @returns The lazily loaded playground.
  */
 export function Exercise(props: PlaygroundProps) {
-  return <LazyPlayground {...props} />;
+  const { data: session } = authClient.useSession();
+  return (
+    <LazyPlayground
+      {...props}
+      onPassed={async (code) => {
+        if (!session) return;
+        const result = await completeLessonAction({ lessonKey: props.lessonKey, code });
+        if (result.ok) {
+          window.dispatchEvent(
+            new CustomEvent('tuxtorials:lesson-completed', { detail: props.lessonKey }),
+          );
+        }
+      }}
+    />
+  );
 }

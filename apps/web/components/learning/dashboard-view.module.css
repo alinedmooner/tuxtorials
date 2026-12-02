@@ -1,0 +1,20 @@
+/* Dashboard: a grid of course cards with progress. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: var(--grid-gutter);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.continue {
+  display: inline-block;
+  margin-top: var(--space-3);
+}
+
+.done {
+  margin-top: var(--space-3);
+  font-weight: var(--weight-medium);
+  color: var(--success-fg);
+}

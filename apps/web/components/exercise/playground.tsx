@@ -32,6 +32,8 @@ export interface PlaygroundProps {
   exercise: PlaygroundExercise;
   /** Finds the runner of a runtime; the browser registry by default. */
   resolveRunner?: (runtime: Runtime) => Result<Runner, RunError>;
+  /** Called with the code when every test passes. */
+  onPassed?: (code: string) => void;
 }
 
 /** What the output panel shows. */
@@ -50,6 +52,7 @@ export function Playground({
   runtime,
   exercise,
   resolveRunner = resolveBrowserRunner,
+  onPassed,
 }: PlaygroundProps) {
   const editor = useRef<CodeEditorHandle>(null);
   const stored = useStoredCode(lessonKey, exercise.starter);
@@ -73,17 +76,14 @@ export function Playground({
     controller.current = new AbortController();
     setRunning(mode);
     setOutcome(null);
+    const code = editor.current?.getValue() ?? '';
     const result = await runExercise(runner.value, {
-      files: [
-        {
-          name: exercise.filename ?? DEFAULT_FILENAMES[runtime],
-          content: editor.current?.getValue() ?? '',
-        },
-      ],
+      files: [{ name: exercise.filename ?? DEFAULT_FILENAMES[runtime], content: code }],
       tests: mode === 'check' ? tests : [],
       signal: controller.current.signal,
     });
     setRunning(null);
+    if (result.ok && mode === 'check' && result.value.passed && tests.length > 0) onPassed?.(code);
     setOutcome(
       result.ok
         ? { kind: 'result', mode, value: result.value }
